@@ -29,6 +29,9 @@ function render(){
     primary.append(h,text('p',[a.registration,a.aircraft_type,a.hex.toUpperCase()].filter(Boolean).join(' · '),'identity'),text('p',`${number(a.km,1)} km ${compass(a.bearing)} · bearing ${number(a.bearing)}°`,'position'));
     const dl=document.createElement('dl');
     for(const [label,value] of [['Altitude',a.on_ground?'On ground':measurement(a.altitude_ft,'altitude')],['Ground speed',measurement(a.speed_knots,'speed')],['Track',a.track_deg===null?'Not reported':`${number(a.track_deg)}° ${compass(a.track_deg)}`],['Position age',ageText(a.age)]]){const group=document.createElement('div');group.append(text('dt',label),text('dd',value));dl.append(group);}
+    if (/^C-?[A-Z]{4}$/i.test(a.registration||'')) {
+      const reg=text('a','Look up '+a.registration+' in the Canadian Civil Aircraft Register');reg.href='https://wwwapps.tc.gc.ca/Saf-Sec-Sur/2/CCARCS-RIACC/Menu.aspx?lang=eng';primary.append(reg);
+    }
     const time=text('time',`Position reported ${new Date(a.position_at).toLocaleString()}`);time.dateTime=a.position_at;card.append(primary,dl,time);$('aircraft-list').append(card);
     if(!map || !globalThis.L)continue;
     const rotation=Number.isFinite(a.track_deg)?a.track_deg:0;

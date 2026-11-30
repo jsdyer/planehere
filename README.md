@@ -6,6 +6,8 @@ The public interface is a static GitHub Pages app at **https://coolcode.ca/plane
 
 <!-- coolcode:guide -->
 Choose a viewpoint and select Find aircraft. The list shows aircraft nearest first; bearing points from you toward the reported position, while track describes the aircraft's movement. Area observations may be cached for five minutes, and positions older than 15 minutes are hidden. Barometric altitude is not height above your building. Coverage is incomplete; this is a discovery tool, not aviation navigation.
+
+Canadian registrations on aircraft cards link to the Transport Canada register. Search by the displayed registration mark to confirm the aircraft particulars.
 <!-- /coolcode:guide -->
 
 ## What is included
