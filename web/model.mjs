@@ -23,11 +23,11 @@ export function validateConfig(config) {
   if(!Number.isFinite(config.positionMaxAgeSeconds)||config.positionMaxAgeSeconds<30||config.positionMaxAgeSeconds>3600)throw new Error('Invalid observation age limit.');
   return config;
 }
-export function visibleAircraft(snapshot,point,{radiusNm=25,ground=false,query='',now=Date.now(),maxAge=900}={}) {
+export function visibleAircraft(snapshot,point,{radiusNm=25,ground=false,query='',now=Date.now(),maxAge=900,types={}}={}) {
   if(!snapshot?.data || !Array.isArray(snapshot.data.aircraft))throw new Error('The service returned an unexpected result.');
   const match=query.trim().toLowerCase();
   return snapshot.data.aircraft.map(a=>({...a,...distanceBearing(point,a),age:Math.max(0,(now-Date.parse(a.position_at))/1000)}))
-    .filter(a=>Number.isFinite(a.age)&&a.age<=maxAge&&a.nm<=radiusNm&&(ground||!a.on_ground)&&(!match||[a.callsign,a.registration,a.aircraft_type,a.hex].some(v=>String(v||'').toLowerCase().includes(match))))
+    .filter(a=>Number.isFinite(a.age)&&a.age<=maxAge&&a.nm<=radiusNm&&(ground||!a.on_ground)&&(!match||[a.callsign,a.registration,a.aircraft_type,a.hex,types[a.aircraft_type]?.name].some(v=>String(v||'').toLowerCase().includes(match))))
     .sort((a,b)=>a.km-b.km||a.hex.localeCompare(b.hex));
 }
 export function ageText(seconds) {

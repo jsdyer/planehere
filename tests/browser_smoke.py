@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import os
 import json
 import shutil
 import tempfile
@@ -22,7 +23,7 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
+                browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'))
                 page = browser.new_page(viewport={"width": 1280, "height": 1000}, accept_downloads=True)
                 errors, calls = [], []
                 page.on("pageerror", lambda error: errors.append(str(error)))
@@ -62,10 +63,28 @@ def main():
                 assert page.evaluate("localStorage.getItem('coolcode:planehere:viewpoint')")
                 page.locator("#forget-place").click()
                 assert page.evaluate("localStorage.getItem('coolcode:planehere:viewpoint')") is None
+                page.locator("#filter").fill("E195-E2")
+                assert page.locator("#count").inner_text() == "1 aircraft"
+                assert page.get_by_role("link",name="Embraer E195-E2",exact=True).count() == 1
                 page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
                 page.set_viewport_size({"width":390,"height":844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                assert page.locator("#place option[value=iqaluit]").count() == 1
+                page.get_by_role("link",name="Look up or compare airliner type codes").click()
+                page.wait_for_selector("#compare")
+                page.fill("#type-query","Dash 8")
+                assert page.locator("#type-count").inner_text() == "4 matching types"
+                page.fill("#type-query","no matching model")
+                assert page.locator("#type-count").inner_text() == "0 matching types"
+                page.select_option("#first-type","B738")
+                page.select_option("#second-type","B38M")
+                assert "Boeing 737 MAX 8" in page.locator("#comparison").inner_text()
+                share = page.locator("#share-types").get_attribute("href")
+                page.goto(share)
+                page.wait_for_selector("#compare")
+                assert page.input_value("#first-type") == "B738" and page.input_value("#second-type") == "B38M"
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert not errors, errors
                 browser.close()
             print("Plane Here browser checks passed: source fixture, filtering, map/list, privacy, export, errors and mobile layout")

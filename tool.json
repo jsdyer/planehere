@@ -1,7 +1,7 @@
 {
   "id": "planehere",
   "title": "Plane Here",
-  "description": "Identify aircraft near you by callsign, direction, distance and altitude, with dated ADS-B observations.",
+  "description": "Identify nearby aircraft from dated observations, decode common airliner type codes and compare aircraft sizes.",
   "category": "field-kit",
   "tags": [
     "aircraft",
@@ -16,7 +16,11 @@
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "live",
-    "detail": "Community ADS-B observations from adsb.lol, shared in five-minute area snapshots with individual position times."
+    "mode": "mixed",
+    "detail": "Community ADS-B provides five-minute area snapshots and individual position times. The FAA supplies representative dimensions for selected civil airliners."
+  },
+  "result_directory": {
+    "path": "aircraft-types/",
+    "title": "Civil airliner type codes and size comparison"
   }
 }

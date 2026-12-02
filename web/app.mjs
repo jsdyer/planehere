@@ -1,6 +1,7 @@
 import {validateLocation,validateConfig,visibleAircraft,compass,ageText,csv} from './model.mjs';
 const $=id=>document.getElementById(id);
 const storageKey='coolcode:planehere:viewpoint';
+let typeDirectory={};
 let config,point,snapshot,visible=[],map,markers,originMarker,rangeCircle,selectedHex,controller;
 const status=(text,error=false)=>{$('status').textContent=text;$('status').classList.toggle('error',error);};
 const text=(tag,value,cls)=>{const e=document.createElement(tag);e.textContent=value;if(cls)e.className=cls;return e;};
@@ -17,7 +18,7 @@ function selectAircraft(hex){selectedHex=hex;for(const card of document.querySel
 function measurement(value,kind){if(value===null||value===undefined)return 'Not reported';const metric=$('units').value==='metric';return kind==='altitude'?`${number(metric?value*.3048:value)} ${metric?'m':'ft'}`:`${number(metric?value*1.852:value)} ${metric?'km/h':'kt'}`;}
 function render(){
   if(!snapshot||!point)return;
-  try{visible=visibleAircraft(snapshot,point,{radiusNm:Number($('radius').value),ground:$('ground').checked,query:$('filter').value,maxAge:config.positionMaxAgeSeconds});}
+  try{visible=visibleAircraft(snapshot,point,{radiusNm:Number($('radius').value),ground:$('ground').checked,query:$('filter').value,types:typeDirectory,maxAge:config.positionMaxAgeSeconds});}
   catch(error){status(error.message,true);return;}
   markers?.clearLayers();$('aircraft-list').replaceChildren();$('count').textContent=`${visible.length} aircraft`;$('export').disabled=!visible.length;
   const capture=Date.parse(snapshot.fetched_at),source=Date.parse(snapshot.data.source_at);
@@ -27,6 +28,12 @@ function render(){
     const card=text('article','','aircraft-card');card.dataset.hex=a.hex;if(a.hex===selectedHex)card.classList.add('selected');
     const primary=document.createElement('div'),h=document.createElement('h3'),button=text('button',a.callsign||a.registration||a.hex.toUpperCase());button.type='button';button.addEventListener('click',()=>selectAircraft(a.hex));h.append(button);
     primary.append(h,text('p',[a.registration,a.aircraft_type,a.hex.toUpperCase()].filter(Boolean).join(' · '),'identity'),text('p',`${number(a.km,1)} km ${compass(a.bearing)} · bearing ${number(a.bearing)}°`,'position'));
+    const model = Object.hasOwn(typeDirectory, a.aircraft_type) && typeDirectory[a.aircraft_type];
+    if (model) {
+      const link = text('a', model.name, 'model-name');
+      link.href = `./aircraft-types/${model.group}/#${encodeURIComponent(a.aircraft_type)}`;
+      primary.append(link);
+    }
     const dl=document.createElement('dl');
     for(const [label,value] of [['Altitude',a.on_ground?'On ground':measurement(a.altitude_ft,'altitude')],['Ground speed',measurement(a.speed_knots,'speed')],['Track',a.track_deg===null?'Not reported':`${number(a.track_deg)}° ${compass(a.track_deg)}`],['Position age',ageText(a.age)]]){const group=document.createElement('div');group.append(text('dt',label),text('dd',value));dl.append(group);}
     if (/^C-?[A-Z]{4}$/i.test(a.registration||'')) {
@@ -69,6 +76,9 @@ function initMap(){
 }
 async function boot(){
   try{
+    fetch('./airliners.json').then(r => r.ok ? r.json() : null).then(data => {
+      if (data?.types) { typeDirectory = data.types; if (snapshot) render(); }
+    }).catch(() => { /* Raw aircraft codes remain usable without the reference file. */ });
     const response=await fetch('./config.json');if(!response.ok)throw new Error('Place configuration could not be loaded.');config=validateConfig(await response.json());
     $('place').replaceChildren();for(const p of config.presets){const opt=text('option',p.name);opt.value=p.id;$('place').append(opt);}const custom=text('option','Custom coordinates');custom.value='custom';$('place').append(custom);
     $('place').value=config.defaultPlace;$('radius').value=config.defaultRadiusNm;applyPoint(config.presets.find(p=>p.id===config.defaultPlace));

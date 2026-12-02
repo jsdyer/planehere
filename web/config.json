@@ -4,9 +4,120 @@
   "defaultRadiusNm": 25,
   "positionMaxAgeSeconds": 900,
   "presets": [
-    {"id":"halifax","name":"Halifax waterfront","lat":44.6488,"lon":-63.5752},
-    {"id":"vancouver","name":"Vancouver waterfront","lat":49.2891,"lon":-123.1113},
-    {"id":"langley","name":"Langley / Willoughby","lat":49.1600,"lon":-122.6550},
-    {"id":"charlottetown","name":"Charlottetown","lat":46.2382,"lon":-63.1311}
+    {
+      "id": "halifax",
+      "name": "Halifax waterfront",
+      "lat": 44.6488,
+      "lon": -63.5752
+    },
+    {
+      "id": "vancouver",
+      "name": "Vancouver waterfront",
+      "lat": 49.2891,
+      "lon": -123.1113
+    },
+    {
+      "id": "langley",
+      "name": "Langley / Willoughby",
+      "lat": 49.16,
+      "lon": -122.655
+    },
+    {
+      "id": "charlottetown",
+      "name": "Charlottetown",
+      "lat": 46.2382,
+      "lon": -63.1311
+    },
+    {
+      "id": "st-johns",
+      "name": "St. John's, NL",
+      "lat": 47.482197,
+      "lon": -52.797069,
+      "source": "https://geogratis.gc.ca/services/geoname/en/geonames/ABEFS"
+    },
+    {
+      "id": "moncton",
+      "name": "Moncton, NB",
+      "lat": 46.099479,
+      "lon": -64.799802,
+      "source": "https://geogratis.gc.ca/services/geoname/en/geonames/DADHJ"
+    },
+    {
+      "id": "montreal",
+      "name": "Montréal, QC",
+      "lat": 45.508822,
+      "lon": -73.554077,
+      "source": "https://geogratis.gc.ca/services/geoname/en/geonames/EHHUN"
+    },
+    {
+      "id": "ottawa",
+      "name": "Ottawa, ON",
+      "lat": 45.33339,
+      "lon": -75.58429,
+      "source": "https://geogratis.gc.ca/services/geoname/en/geonames/FEVNT"
+    },
+    {
+      "id": "toronto",
+      "name": "Toronto, ON",
+      "lat": 43.7417,
+      "lon": -79.3733,
+      "source": "https://geogratis.gc.ca/services/geoname/en/geonames/FEUZB"
+    },
+    {
+      "id": "winnipeg",
+      "name": "Winnipeg, MB",
+      "lat": 49.884444,
+      "lon": -97.146389,
+      "source": "https://geogratis.gc.ca/services/geoname/en/geonames/GBEIN"
+    },
+    {
+      "id": "regina",
+      "name": "Regina, SK",
+      "lat": 50.4548389,
+      "lon": -104.6066083,
+      "source": "https://geogratis.gc.ca/services/geoname/en/geonames/HAIMP"
+    },
+    {
+      "id": "saskatoon",
+      "name": "Saskatoon, SK",
+      "lat": 52.13965,
+      "lon": -106.6861833,
+      "source": "https://geogratis.gc.ca/services/geoname/en/geonames/HAHJJ"
+    },
+    {
+      "id": "calgary",
+      "name": "Calgary, AB",
+      "lat": 51.0458333,
+      "lon": -114.0574999,
+      "source": "https://geogratis.gc.ca/services/geoname/en/geonames/IAKID"
+    },
+    {
+      "id": "edmonton",
+      "name": "Edmonton, AB",
+      "lat": 53.5344445,
+      "lon": -113.4902778,
+      "source": "https://geogratis.gc.ca/services/geoname/en/geonames/IACMP"
+    },
+    {
+      "id": "whitehorse",
+      "name": "Whitehorse, YT",
+      "lat": 60.7242144,
+      "lon": -135.0560981,
+      "source": "https://geogratis.gc.ca/services/geoname/en/geonames/KAHFT"
+    },
+    {
+      "id": "yellowknife",
+      "name": "Yellowknife, NT",
+      "lat": 62.4536,
+      "lon": -114.37,
+      "source": "https://geogratis.gc.ca/services/geoname/en/geonames/LBAMG"
+    },
+    {
+      "id": "iqaluit",
+      "name": "Iqaluit, NU",
+      "lat": 63.75,
+      "lon": -68.516667,
+      "source": "https://geogratis.gc.ca/services/geoname/en/geonames/OATRP"
+    }
   ]
 }

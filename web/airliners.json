@@ -1,0 +1,455 @@
+{
+  "source": "https://www.faa.gov/airports/engineering/aircraft_char_database",
+  "edition": "October 2024",
+  "groups": {
+    "airbus-a220-a320": {
+      "title": "Airbus A220 and A320 family codes",
+      "description": "The A220 appears under the BCS1 and BCS3 designators. The A320 family uses separate designators for the neo and earlier versions. Compare the lengths of the A319, A320 and A321."
+    },
+    "boeing-737": {
+      "title": "Boeing 737 type codes",
+      "description": "B738 identifies the 737-800 and B38M identifies the 737 MAX 8. Their published lengths are close, so the reported type code is more informative than apparent size."
+    },
+    "regional-jets": {
+      "title": "Embraer and Canadair regional jet codes",
+      "description": "Look up the E195-E2 under E295 and compare the two Embraer 175 designators. The CRJ family has separate codes for the 200, 700 and 900."
+    },
+    "regional-turboprops": {
+      "title": "Dash 8 and ATR turboprop codes",
+      "description": "The Dash 8-100 and 200 share the same published length. The longer Dash 8-400 appears under DH8D. Both ATR 72 entries here have two turboprop engines."
+    },
+    "widebody-airliners": {
+      "title": "Airbus and Boeing widebody type codes",
+      "description": "Compare the lengths of the three 787 versions and the two A350 versions. Use the engine count to distinguish four-engine families such as the 747 and A380 from twin-engine types."
+    }
+  },
+  "types": {
+    "A20N": {
+      "name": "Airbus A320 Neo",
+      "group": "airbus-a220-a320",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 123.3,
+      "spanFt": [
+        117.5
+      ]
+    },
+    "A21N": {
+      "name": "Airbus A321 Neo",
+      "group": "airbus-a220-a320",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 146,
+      "spanFt": [
+        117.5
+      ]
+    },
+    "A319": {
+      "name": "Airbus A319",
+      "group": "airbus-a220-a320",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 111,
+      "spanFt": [
+        111.9,
+        117.5
+      ]
+    },
+    "A320": {
+      "name": "Airbus A320",
+      "group": "airbus-a220-a320",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 123.3,
+      "spanFt": [
+        111.9,
+        117.5
+      ]
+    },
+    "A321": {
+      "name": "Airbus A321",
+      "group": "airbus-a220-a320",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 146,
+      "spanFt": [
+        111.9,
+        117.5
+      ]
+    },
+    "A332": {
+      "name": "Airbus A330-200",
+      "group": "widebody-airliners",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 193.6,
+      "spanFt": [
+        197.8
+      ]
+    },
+    "A333": {
+      "name": "Airbus A330-300",
+      "group": "widebody-airliners",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 209,
+      "spanFt": [
+        197.8
+      ]
+    },
+    "A339": {
+      "name": "Airbus A330-900",
+      "group": "widebody-airliners",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 208.9,
+      "spanFt": [
+        210
+      ]
+    },
+    "A359": {
+      "name": "Airbus A350-900",
+      "group": "widebody-airliners",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 218.54,
+      "spanFt": [
+        212.43
+      ]
+    },
+    "A35K": {
+      "name": "Airbus A350-1000 XWB",
+      "group": "widebody-airliners",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 241.4,
+      "spanFt": [
+        212.4
+      ]
+    },
+    "A388": {
+      "name": "Airbus A380-800",
+      "group": "widebody-airliners",
+      "engines": 4,
+      "engine": "Jet",
+      "lengthFt": 238.6,
+      "spanFt": [
+        261.7
+      ]
+    },
+    "AT72": {
+      "name": "ATR-72-201/202",
+      "group": "regional-turboprops",
+      "engines": 2,
+      "engine": "Turboprop",
+      "lengthFt": 89.1,
+      "spanFt": [
+        88.8
+      ]
+    },
+    "AT76": {
+      "name": "ATR 72-600/212A",
+      "group": "regional-turboprops",
+      "engines": 2,
+      "engine": "Turboprop",
+      "lengthFt": 89.1,
+      "spanFt": [
+        88.7
+      ]
+    },
+    "B38M": {
+      "name": "Boeing 737 MAX 8",
+      "group": "boeing-737",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 129.7,
+      "spanFt": [
+        117.8
+      ]
+    },
+    "B39M": {
+      "name": "Boeing 737 MAX 9",
+      "group": "boeing-737",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 138.3,
+      "spanFt": [
+        117.8
+      ]
+    },
+    "B737": {
+      "name": "Boeing 737-700",
+      "group": "boeing-737",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 110.3,
+      "spanFt": [
+        112.6,
+        117.4
+      ]
+    },
+    "B738": {
+      "name": "Boeing 737-800",
+      "group": "boeing-737",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 129.5,
+      "spanFt": [
+        112.6,
+        117.4
+      ]
+    },
+    "B739": {
+      "name": "Boeing 737-900",
+      "group": "boeing-737",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 138.2,
+      "spanFt": [
+        112.6,
+        117.4
+      ]
+    },
+    "B744": {
+      "name": "Boeing 747-400",
+      "group": "widebody-airliners",
+      "engines": 4,
+      "engine": "Jet",
+      "lengthFt": 231.9,
+      "spanFt": [
+        195.7
+      ]
+    },
+    "B748": {
+      "name": "Boeing 747-8",
+      "group": "widebody-airliners",
+      "engines": 4,
+      "engine": "Jet",
+      "lengthFt": 250.2,
+      "spanFt": [
+        224.4
+      ]
+    },
+    "B763": {
+      "name": "Boeing 767-300",
+      "group": "widebody-airliners",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 180.3,
+      "spanFt": [
+        156.1,
+        167
+      ]
+    },
+    "B772": {
+      "name": "Boeing 777-200",
+      "group": "widebody-airliners",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 209.1,
+      "spanFt": [
+        199.9
+      ]
+    },
+    "B77W": {
+      "name": "Boeing 777-300ER",
+      "group": "widebody-airliners",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 242.3,
+      "spanFt": [
+        212.6
+      ]
+    },
+    "B788": {
+      "name": "Boeing 787-8 Dreamliner",
+      "group": "widebody-airliners",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 186.1,
+      "spanFt": [
+        197.3
+      ]
+    },
+    "B789": {
+      "name": "Boeing 787-9 Dreamliner",
+      "group": "widebody-airliners",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 206.1,
+      "spanFt": [
+        197.3
+      ]
+    },
+    "B78X": {
+      "name": "Boeing 787-10 Dreamliner",
+      "group": "widebody-airliners",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 224.1,
+      "spanFt": [
+        197.3
+      ]
+    },
+    "BCS1": {
+      "name": "Airbus A220-100",
+      "group": "airbus-a220-a320",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 114.8,
+      "spanFt": [
+        115.1
+      ]
+    },
+    "BCS3": {
+      "name": "Airbus A220-300",
+      "group": "airbus-a220-a320",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 127,
+      "spanFt": [
+        115.1
+      ]
+    },
+    "CRJ2": {
+      "name": "Canadair CRJ-200",
+      "group": "regional-jets",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 87.8,
+      "spanFt": [
+        68.7
+      ]
+    },
+    "CRJ7": {
+      "name": "Canadair CRJ-700",
+      "group": "regional-jets",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 106.6,
+      "spanFt": [
+        76.3
+      ]
+    },
+    "CRJ9": {
+      "name": "Canadair CRJ-900",
+      "group": "regional-jets",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 118.8,
+      "spanFt": [
+        81.5
+      ]
+    },
+    "DH8A": {
+      "name": "De Havilland Canada Dash 8-100",
+      "group": "regional-turboprops",
+      "engines": 2,
+      "engine": "Turboprop",
+      "lengthFt": 73,
+      "spanFt": [
+        85
+      ]
+    },
+    "DH8B": {
+      "name": "De Havilland Canada Dash 8-200",
+      "group": "regional-turboprops",
+      "engines": 2,
+      "engine": "Turboprop",
+      "lengthFt": 73,
+      "spanFt": [
+        85
+      ]
+    },
+    "DH8C": {
+      "name": "De Havilland Canada Dash 8-300",
+      "group": "regional-turboprops",
+      "engines": 2,
+      "engine": "Turboprop",
+      "lengthFt": 84.3,
+      "spanFt": [
+        90
+      ]
+    },
+    "DH8D": {
+      "name": "De Havilland Canada Dash 8-400 (Q400)",
+      "group": "regional-turboprops",
+      "engines": 2,
+      "engine": "Turboprop",
+      "lengthFt": 107.8,
+      "spanFt": [
+        93.3
+      ]
+    },
+    "E170": {
+      "name": "Embraer 170",
+      "group": "regional-jets",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 98.1,
+      "spanFt": [
+        85.3
+      ]
+    },
+    "E190": {
+      "name": "Embraer 190",
+      "group": "regional-jets",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 118.9,
+      "spanFt": [
+        94.2
+      ]
+    },
+    "E195": {
+      "name": "Embraer 195",
+      "group": "regional-jets",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 126.8,
+      "spanFt": [
+        94.2
+      ]
+    },
+    "E290": {
+      "name": "Embraer E190-E2",
+      "group": "regional-jets",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 118.8,
+      "spanFt": [
+        110.6
+      ]
+    },
+    "E295": {
+      "name": "Embraer E195-E2",
+      "group": "regional-jets",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 136.2,
+      "spanFt": [
+        115.2
+      ]
+    },
+    "E75L": {
+      "name": "Embraer 175 long wing",
+      "group": "regional-jets",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 106,
+      "spanFt": [
+        101.7
+      ]
+    },
+    "E75S": {
+      "name": "Embraer 175 short wing",
+      "group": "regional-jets",
+      "engines": 2,
+      "engine": "Jet",
+      "lengthFt": 103.9,
+      "spanFt": [
+        94.2
+      ]
+    }
+  }
+}

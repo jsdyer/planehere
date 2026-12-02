@@ -1,13 +1,13 @@
 # Plane Here
 
-Identify nearby aircraft from community ADS-B observations. Choose Halifax, Vancouver, Langley, Charlottetown or arbitrary coordinates; compare callsigns, direction, distance, aircraft type, altitude and each position's actual observation time.
+Identify nearby aircraft from community ADS-B observations. Choose a Canadian city viewpoint or arbitrary coordinates; compare callsigns, direction, distance, aircraft type, altitude and each position's actual observation time.
 
 The public interface is a static GitHub Pages app at **https://coolcode.ca/planehere/**. Its read-only Cloudflare gateway is in `services/gateway.js`. Aircraft data is from [adsb.lol](https://www.adsb.lol/) under the [Open Database Licence 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The map uses OpenStreetMap and vendored Leaflet (licence in `web/vendor/LEAFLET-LICENSE`).
 
 <!-- coolcode:guide -->
 Choose a viewpoint and select Find aircraft. The list shows aircraft nearest first; bearing points from you toward the reported position, while track describes the aircraft's movement. Area observations may be cached for five minutes, and positions older than 15 minutes are hidden. Barometric altitude is not height above your building. Coverage is incomplete; this is a discovery tool, not aviation navigation.
 
-Canadian registrations on aircraft cards link to the Transport Canada register. Search by the displayed registration mark to confirm the aircraft particulars.
+Follow a linked civil airliner model to read its FAA dimensions, or compare two type codes by length, wingspan and engine count. City viewpoints include every Canadian province and territory. Canadian registration marks link to the Transport Canada register.
 <!-- /coolcode:guide -->
 
 ## What is included
@@ -21,6 +21,14 @@ Canadian registrations on aircraft cards link to the Transport Canada register. 
 - No route guesses: missing callsigns, model codes, registration or altitude are marked as unreported.
 
 The page never manufactures sample aircraft when the source is unavailable. Its initial empty state makes no ADS-B request. Failed refreshes leave any prior in-tab observation visible with its original dates; old positions disappear according to the configured age limit.
+
+## Airliner reference and city viewpoints
+
+The [civil airliner directory](https://coolcode.ca/planehere/aircraft-types/) lists 42 reviewed civil type codes from the [FAA Aircraft Characteristics Database](https://www.faa.gov/airports/engineering/aircraft_char_database), October 2024 workbook. The English model names clarify capitalization and selected trade names. Dimensions describe the representative models in the workbook. Each code may be shared by multiple variants. Wingspan ranges preserve both wingtip configurations where the FAA publishes two values. The directory is available without aircraft coverage or location permission. Its comparison URL contains only the two aircraft type codes.
+
+To revise the reference, review the FAA workbook linked on the source page and update `web/airliners.json` with the edition, manufacturer/model, ICAO type designator, engine class and count, length in feet and distinct published wingspans in feet. Each entry's group must exist in the same file. The normal offline build generates the family tables, directory and project sitemap. A card with an unlisted code keeps the source's raw identifier.
+
+The 13 added city reference points in `web/config.json` come from Natural Resources Canada's Canadian Geographical Names Database. The `source` member of each new preset identifies the individual official record. These are city reference points, not named observation facilities. The four earlier local viewpoints remain selectable. Airport passenger history is linked separately through Terminal Pulse.
 
 ## Key expiry and anonymous access
 
