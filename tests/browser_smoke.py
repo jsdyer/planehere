@@ -3,6 +3,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import os
+import gzip
 import json
 import shutil
 import tempfile
@@ -85,6 +86,13 @@ def main():
                 page.wait_for_selector("#compare")
                 assert page.input_value("#first-type") == "B738" and page.input_value("#second-type") == "B38M"
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                marks=json.loads(gzip.decompress((ROOT/"web/registration/data/marks.json.gz").read_bytes()))
+                mark,fields=next(iter(marks.items()))
+                page.goto(page.url.split("aircraft-types/")[0]+"registration/#mark=C-"+mark)
+                page.wait_for_function("model=>document.querySelector('#receipt').textContent.includes(model)",arg=fields[1])
+                page.locator("#mark").fill("ACA123")
+                page.get_by_role("button",name="Look up mark").click()
+                assert "callsigns" in page.locator("#receipt").inner_text()
                 assert not errors, errors
                 browser.close()
             print("Plane Here browser checks passed: source fixture, filtering, map/list, privacy, export, errors and mobile layout")

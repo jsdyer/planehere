@@ -8,6 +8,7 @@ The public interface is a static GitHub Pages app at **https://coolcode.ca/plane
 Choose a viewpoint and select Find aircraft. The list shows aircraft nearest first; bearing points from you toward the reported position, while track describes the aircraft's movement. Area observations may be cached for five minutes, and positions older than 15 minutes are hidden. Barometric altitude is not height above your building. Coverage is incomplete; this is a discovery tool, not aviation navigation.
 
 Follow a linked civil airliner model to read its FAA dimensions, or compare two type codes by length, wingspan and engine count. City viewpoints include every Canadian province and territory. Canadian registration marks link to the Transport Canada register.
+Use the registration lookup to check the common make and model for an exact current type-certified mark in the weekly Transport Canada extract. A flight callsign alone cannot supply a mark.
 <!-- /coolcode:guide -->
 
 ## What is included
@@ -111,3 +112,9 @@ The browser smoke uses clearly synthetic network fixtures only inside the test h
 - [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/tiles/)
 
 See `docs/source-check.json` for a recorded keyless endpoint check. It records only public status/schema/count evidence; no key or personal location is included.
+
+## Canadian registration lookup
+
+[Look up an exact Canadian civil mark](https://coolcode.ca/planehere/registration/). The bounded extract reads just mark, common make and model from registered, type-certified C-F, C-G and C-I rows of the finite Transport Canada aircraft table. It excludes the separate owner file, expired and cancelled registrations, home-built and other registration bases. It stores no aircraft positions, ownership, addresses, serial numbers or movements.
+
+Run `python scripts/refresh_register.py` to check the official ZIP, its aircraft record layout and trailer count and generate the compact mark table and independent `registration/data/status.json`. The weekly collector runs Thursdays at 10:17 UTC and dispatches the Pages build. A missing mark can reflect the bounded scope or a source change.

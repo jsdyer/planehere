@@ -1,0 +1,37 @@
+name: Refresh Canadian civil aircraft register
+on:
+  schedule:
+    - cron: '17 10 * * 4'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: civil-register-refresh
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Validate and project the aircraft table
+        run: python scripts/refresh_register.py
+      - name: Validate capture and static publication
+        run: |
+          python -m unittest discover -s tests -v
+          python scripts/build.py
+      - name: Commit the validated capture and rebuild Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add web/registration/data
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh Canadian civil aircraft registration marks'
+          git push origin HEAD:main
+          gh workflow run pages.yml --ref main

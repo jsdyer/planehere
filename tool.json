@@ -17,7 +17,23 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Community ADS-B provides five-minute area snapshots and individual position times. The FAA supplies representative dimensions for selected civil airliners."
+    "detail": "Community ADS-B provides five-minute area snapshots and individual position times. The FAA supplies representative dimensions for selected civil airliners. Transport Canada supplies a separate weekly civil registration make/model extract.",
+    "probes": [
+      {
+        "label": "Civil aircraft register checked",
+        "url": "https://coolcode.ca/planehere/registration/data/status.json",
+        "path": [
+          "checked_at"
+        ],
+        "count_at": {
+          "path": [
+            "records"
+          ],
+          "unit": "type-certified marks"
+        }
+      }
+    ],
+    "cadence": "Nearby observations on demand; civil register checked weekly"
   },
   "result_directory": {
     "path": "aircraft-types/",
