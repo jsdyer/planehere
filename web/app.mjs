@@ -56,11 +56,24 @@ async function lookup(event){
   try{
     // Exact visitor coordinates never enter the lookup URL.
     const url=new URL('/api/planehere/nearby',config.gateway);url.searchParams.set('lat',(Math.round(point.lat*10)/10).toFixed(1));url.searchParams.set('lon',(Math.round(point.lon*10)/10).toFixed(1));url.searchParams.set('radius',$('radius').value);
-    const response=await fetch(url,{signal:thisRequest.signal,credentials:'omit',referrerPolicy:'no-referrer'});
-    const type=response.headers.get('content-type')||'';
-    if(!type.includes('json'))throw new Error('The aircraft service is not available yet. Please try again later.');
-    const result=await response.json();
-    if(!response.ok){const retry=Number(response.headers.get('Retry-After'));throw new Error((result.error?.message||'The aircraft service could not complete the lookup.')+(retry>0?` Retry in about ${Math.ceil(retry/60)} minute${retry>60?'s':''}.`:''));}
+    let result;
+    for(let attempt=0;attempt<2;attempt++){
+      const response=await fetch(url,{signal:thisRequest.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+      if(!response.headers.get('content-type')?.includes('json'))throw new Error('The aircraft service is not available yet. Please try again later.');
+      result=await response.json();
+      if(controller!==thisRequest)return;
+      if(response.ok)break;
+      const retry=Number(response.headers.get('Retry-After'));
+      // Only retry a short shared-area refresh. Honour provider pauses and limits.
+      if(!attempt&&response.status===429&&result.error?.code==='refresh_in_progress'&&retry>0&&retry<=10){
+        status(`Another lookup is refreshing this area. Checking once more in ${retry} s…`);
+        await new Promise(resolve=>setTimeout(resolve,retry*1000));
+        if(controller!==thisRequest)return;
+        continue;
+      }
+      const delay=retry<60?`${retry} s`:`${Math.ceil(retry/60)} min`;
+      throw new Error((result.error?.message||'The aircraft service could not complete the lookup.')+(retry>0?` Retry in about ${delay}.`:''));
+    }
     if(!Number.isFinite(Date.parse(result.fetched_at))||!Number.isFinite(Date.parse(result.data?.source_at))||!Array.isArray(result.data?.aircraft))throw new Error('The aircraft service returned an unexpected observation.');
     if(controller!==thisRequest)return;
     snapshot=result;render();status('Observations loaded. This is a dated snapshot; nearby visitors share it for up to five minutes.');

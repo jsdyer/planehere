@@ -87,7 +87,7 @@ Edit `web/config.json` to add a new preset without changing application code:
 
 Append it to `presets`; optionally change `defaultPlace` to `victoria`. Any valid global coordinates are accepted independently of the starter list. `defaultRadiusNm` is 10, 25 or 50. `positionMaxAgeSeconds` defaults to 900 and must be 30–3600; the documentation/UI should be updated if this changes. The gateway currently rejects source snapshots older than 900 seconds regardless of the browser's setting. No source refresh is needed for preset changes: run checks and push to `main` to publish.
 
-There is **no scheduled collector**: requests happen only on visitor action. The page has a local timer to update displayed ages; it does not poll the provider. GitHub Actions only tests/builds/publishes. No schedule guard is needed. Operational monitoring should probe the page and the gateway configuration/availability without spending the aircraft allowance on frequent unnecessary live requests.
+There is **no scheduled collector**: requests happen only on visitor action. If another visitor is already refreshing the same area, a lookup retries once after the indicated short wait (up to 10 seconds). Provider pauses and other errors require a manual retry. The page has a local timer to update displayed ages; it does not poll the provider. GitHub Actions only tests/builds/publishes. No schedule guard is needed. Operational monitoring should probe the page and the gateway configuration/availability without spending the aircraft allowance on frequent unnecessary live requests.
 
 ## Check and publish
 
