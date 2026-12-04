@@ -72,6 +72,24 @@ def main():
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
                 assert page.locator("#place option[value=iqaluit]").count() == 1
+                # An incomplete or invalid edit must immediately retire old results,
+                # including map pins and CSV, without waiting for blur or a new lookup.
+                page.fill("#lat", "")
+                assert page.locator(".aircraft-card, .aircraft-pin").count() == 0
+                assert page.locator("#export").is_disabled()
+                assert page.locator("#place").input_value() == "custom"
+                assert "previous viewpoint" in page.inner_text("#view-title")
+                page.fill("#lat", "100")
+                page.press("#lat", "Tab")
+                assert "Latitude must" in page.inner_text("#status")
+                page.fill("#lat", "44.65")
+                page.press("#lat", "Tab")
+                assert page.inner_text("#view-title") == "Your viewpoint"
+                assert len(calls) == 2
+                fail["enabled"] = False
+                page.click("#refresh")
+                page.wait_for_selector(".aircraft-card")
+                assert page.locator("#export").is_enabled()
                 page.get_by_role("link",name="Look up or compare airliner type codes").click()
                 page.wait_for_selector("#compare")
                 page.fill("#type-query","Dash 8")

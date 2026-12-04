@@ -12,7 +12,7 @@ function updateMap(){
   originMarker.setLatLng([point.lat,point.lon]);rangeCircle.setLatLng([point.lat,point.lon]).setRadius(Number($('radius').value)*1852);
   map.fitBounds(rangeCircle.getBounds(),{padding:[18,18],maxZoom:12});
 }
-function resetResults(){if(controller){controller.abort();controller=null;$('refresh').disabled=false;$('refresh').textContent='Find aircraft';}snapshot=null;visible=[];markers?.clearLayers();$('count').textContent='— aircraft';$('observed').textContent='No observations loaded for this viewpoint';$('export').disabled=true;empty('Ready for a new view','Choose Find aircraft to load observations for this area.');status('Viewpoint changed. Choose Find aircraft to look here.');}
+function resetResults(){if(controller){controller.abort();controller=null;$('refresh').disabled=false;$('refresh').textContent='Find aircraft';}snapshot=null;selectedHex=null;visible=[];markers?.clearLayers();$('count').textContent='— aircraft';$('observed').textContent='No observations loaded for this viewpoint';$('export').disabled=true;empty('Ready for a new view','Choose Find aircraft to load observations for this area.');status('Viewpoint changed. Choose Find aircraft to look here.');}
 function empty(title,body){const e=text('div','','empty');e.append(text('h3',title),text('p',body));$('aircraft-list').replaceChildren(e);}
 function selectAircraft(hex){selectedHex=hex;for(const card of document.querySelectorAll('.aircraft-card'))card.classList.toggle('selected',card.dataset.hex===hex);const a=visible.find(v=>v.hex===hex);if(a&&map)map.panTo([a.lat,a.lon]);}
 function measurement(value,kind){if(value===null||value===undefined)return 'Not reported';const metric=$('units').value==='metric';return kind==='altitude'?`${number(metric?value*.3048:value)} ${metric?'m':'ft'}`:`${number(metric?value*1.852:value)} ${metric?'km/h':'kt'}`;}
@@ -62,8 +62,9 @@ async function lookup(event){
     const result=await response.json();
     if(!response.ok){const retry=Number(response.headers.get('Retry-After'));throw new Error((result.error?.message||'The aircraft service could not complete the lookup.')+(retry>0?` Retry in about ${Math.ceil(retry/60)} minute${retry>60?'s':''}.`:''));}
     if(!Number.isFinite(Date.parse(result.fetched_at))||!Number.isFinite(Date.parse(result.data?.source_at))||!Array.isArray(result.data?.aircraft))throw new Error('The aircraft service returned an unexpected observation.');
+    if(controller!==thisRequest)return;
     snapshot=result;render();status('Observations loaded. This is a dated snapshot; nearby visitors share it for up to five minutes.');
-  }catch(error){if(error.name!=='AbortError')status(error.message+(snapshot?' Previously loaded observations remain below with their original times.':''),true);}
+  }catch(error){if(controller===thisRequest&&error.name!=='AbortError')status(error.message+(snapshot?' Previously loaded observations remain below with their original times.':''),true);}
   finally{if(controller===thisRequest){$('refresh').disabled=false;$('refresh').textContent='Find aircraft';controller=null;}}
 }
 function initMap(){
@@ -87,13 +88,25 @@ async function boot(){
     $('view-title').textContent=$('place').value==='custom'?'Saved viewpoint':config.presets.find(p=>p.id===$('place').value).name;
     $('lookup').addEventListener('submit',lookup);
     $('place').addEventListener('change',()=>{const p=config.presets.find(p=>p.id===$('place').value);if(p)applyPoint(p,p.name);resetResults();});
-    for(const id of ['lat','lon'])$(id).addEventListener('change',()=>{$('place').value='custom';try{applyPoint(validateLocation($('lat').value,$('lon').value),'Your viewpoint');resetResults();}catch(error){status(error.message,true);}});
+    // Invalidate the old area even while a coordinate is empty or out of range.
+    // Recenter on commit so typing a decimal never rewrites the input mid-edit.
+    for(const id of ['lat','lon']){
+      $(id).addEventListener('input',()=>{
+        $('place').value='custom';
+        resetResults();
+        $('view-title').textContent='Editing coordinates · map shows the previous viewpoint';
+      });
+      $(id).addEventListener('change',()=>{
+        try{applyPoint(validateLocation($('lat').value,$('lon').value),'Your viewpoint');}
+        catch(error){status(error.message,true);}
+      });
+    }
     $('radius').addEventListener('change',()=>{updateMap();render();});
     for(const id of ['filter','ground','units'])$(id).addEventListener(id==='filter'?'input':'change',render);
     $('locate').addEventListener('click',()=>{if(!navigator.geolocation){status('Location access is unavailable. Enter coordinates instead.',true);return;}$('locate').disabled=true;status('Waiting for location permission…');navigator.geolocation.getCurrentPosition(p=>{applyPoint({lat:p.coords.latitude,lon:p.coords.longitude},'Your location');$('place').value='custom';resetResults();$('locate').disabled=false;status('Location selected. Choose Find aircraft to look nearby.');},()=>{$('locate').disabled=false;status('Location was unavailable or permission was declined. Choose a preset or enter coordinates.',true);},{enableHighAccuracy:false,timeout:10000,maximumAge:60000});});
     $('save-place').addEventListener('click',()=>{try{const p=validateLocation($('lat').value,$('lon').value);localStorage.setItem(storageKey,JSON.stringify(p));$('save-status').textContent='Viewpoint saved only in this browser.';$('forget-place').hidden=false;}catch(error){$('save-status').textContent=error.message||'Browser storage is unavailable.';}});
     $('forget-place').addEventListener('click',()=>{try{localStorage.removeItem(storageKey);$('save-status').textContent='Saved viewpoint removed.';$('forget-place').hidden=true;}catch{$('save-status').textContent='Browser storage is unavailable.';}});
-    $('export').addEventListener('click',()=>{if(!snapshot||!visible.length)return;const blob=new Blob([csv(snapshot,visible)],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`planehere-${snapshot.fetched_at.slice(0,10)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+    $('export').addEventListener('click',()=>{render();if(!snapshot||!visible.length)return;const blob=new Blob([csv(snapshot,visible)],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`planehere-${snapshot.fetched_at.slice(0,10)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
     setInterval(()=>{if(snapshot&&!document.activeElement?.closest('.aircraft-list'))render();},30000);
   }catch(error){status(error.message,true);}
 }

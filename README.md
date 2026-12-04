@@ -21,7 +21,7 @@ Use the registration lookup to check the common make and model for an exact curr
 - Shared five-minute area cache, atomic daily request budget, concurrent-fetch lease and upstream cooldown.
 - No route guesses: missing callsigns, model codes, registration or altitude are marked as unreported.
 
-The page never manufactures sample aircraft when the source is unavailable. Its initial empty state makes no ADS-B request. Failed refreshes leave any prior in-tab observation visible with its original dates; old positions disappear according to the configured age limit.
+The page never manufactures sample aircraft when the source is unavailable. Its initial empty state makes no ADS-B request. Editing either coordinate immediately clears the previous list, map pins and export, even while the new value is incomplete. Finish the edit to move the map and select Find aircraft to load observations. Failed refreshes at the same viewpoint leave any prior in-tab observation visible with its original dates. Old positions disappear according to the configured age limit.
 
 ## Airliner reference and city viewpoints
 
