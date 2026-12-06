@@ -1,6 +1,7 @@
 """Build an offline civil airliner directory from the reviewed FAA records."""
 from html import escape
 from register_page import register_page
+from navigation_fees import publish
 import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
@@ -52,11 +53,12 @@ def build_guides(stage, tool):
         (destination / "index.html").write_text(page(group["title"], group["description"], content, "../../", base + route if base else ""), encoding="utf8")
         links.append(f'<li><a href="./{slug}/">{escape(group["title"])}</a> · {len(items)} codes</li>')
     controls = '''<section id="compare" hidden><h2>Compare two airliners</h2><div class="pair"><label>First aircraft <select id="first-type"></select></label><label>Second aircraft <select id="second-type"></select></label></div><div id="comparison" aria-live="polite"></div><a id="share-types">Link to this comparison</a></section>'''
-    content = controls + f'<section><h2>Browse by family</h2><ul>{"".join(links)}</ul></section>' + '<section id="lookup-types"><h2>Find an aircraft code or model</h2><label id="search-types" hidden>Code or model name <input type="search" id="type-query" placeholder="e.g. Dash 8, 737 or E295"></label><p id="type-count" role="status"></p>' + size_rows(aircraft.items()) + '</section>' + source + '<script type="module" src="../compare-types.mjs"></script>'
+    content = controls + '<p><a href="../navigation-fees/">How does aircraft weight affect navigation fees?</a></p>' + f'<section><h2>Browse by family</h2><ul>{"".join(links)}</ul></section>' + '<section id="lookup-types"><h2>Find an aircraft code or model</h2><label id="search-types" hidden>Code or model name <input type="search" id="type-query" placeholder="e.g. Dash 8, 737 or E295"></label><p id="type-count" role="status"></p>' + size_rows(aircraft.items()) + '</section>' + source + '<script type="module" src="../compare-types.mjs"></script>'
     desc = f'Look up {len(aircraft)} common civil airliner type codes and compare model length, wingspan and engine count.'
     (directory / "index.html").write_text(page("Civil airliner type codes and size comparison", desc, content, "../", base + routes[1] if base else ""), encoding="utf8")
     register_page(stage,base,page)
-    routes.append("registration/")
+    publish(stage, base)
+    routes.extend(["registration/", "navigation-fees/"])
     if base:
         sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
         for route in routes:

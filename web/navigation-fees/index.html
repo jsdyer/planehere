@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much do airlines pay NAV CANADA per flight? | Plane Here</title>
+<meta name="description" content="Compare Canadian air navigation fees by route, aircraft weight and direction. See why Toronto to Los Angeles costs more in one direction and why some kilometres drop off the bill.">
+{{canonical}}
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="fees.css">
+<script type="application/json" id="rates">{{rates}}</script>
+<script type="module" src="fees.mjs"></script>
+</head>
+<body>
+<header class="masthead"><a class="brand" href="https://coolcode.ca/">CoolCode</a><a href="../">Plane Here</a></header>
+<main class="type-guide">
+<p class="eyebrow">Behind the flight · Canadian dollars</p>
+<h1>How much do airlines pay NAV CANADA per flight?</h1>
+<p>A 70-tonne Airbus A319 flying Calgary to Vancouver costs <strong>$1,216.81</strong> in NAV CANADA movement charges in the published example. Only $163.64 covers the enroute portion. The other $1,053.17 pays for terminal navigation services on departure.</p>
+<p id="edition">Rates effective {{effective}}. {{status}} <a href="#source">Check the guide</a>.</p>
+<section id="calculator" hidden aria-label="Compare navigation charges">
+<div class="settings">
+<h2>Pick a flight</h2>
+<label for="route">Route and example jet</label><select id="route"></select>
+<label for="direction">Which legs?</label>
+<select id="direction"><option value="both">Round trip</option><option value="out">Outbound only</option><option value="back">Return leg only</option></select>
+<label for="weight">Maximum takeoff weight (tonnes)</label>
+<input id="weight" type="number" min="7.6" max="650" step="0.1" required aria-describedby="hint">
+<small id="hint">Try another jet weight from 7.6 to 650 tonnes, to one decimal place. Changing routes loads the guide’s example weight.</small>
+<button id="reset" type="button">Restore example weight</button>
+</div>
+<div class="ticket" role="status" aria-atomic="true">
+<div id="trip"></div><strong id="total"></strong>
+<div id="legs"></div><p id="distance"></p>
+</div>
+</section>
+<noscript>Enable JavaScript to change flight and weight. The worked examples below apply without it.</noscript>
+<p><strong>Try Toronto and Los Angeles.</strong> The A320 example costs $1,166.32 outbound and just $47.46 coming back. Both legs include the same Canadian enroute charge. Only the Toronto departure attracts the Canadian terminal charge. US fees are outside this calculation.</p>
+<h2>Where did 130 kilometres go?</h2>
+<p>Calgary and Vancouver are 685 km apart in the guide. NAV CANADA deducts 65 km at each end, leaving 555 billable km. Listed airports with dedicated approach or departure control get a 65 km deduction. Other listed airports get 35 km, as St. John’s does. An unlisted airport gets none.</p>
+<p>For domestic examples, the shortest distance over the globe between airports counts even if the plane detours or crosses US airspace. For these international examples, start with the portion in Canadian-controlled airspace and deduct only at the Canadian end.</p>
+<h2>Would a lighter passenger load save money?</h2>
+<p>Leaving seats empty does nothing to either formula. The weight is the maximum permitted takeoff weight in tonnes, which can be a fleet average for the type. Double that weight and the enroute fee grows by about 41%, while the terminal fee grows by about 74%.</p>
+<details><summary>Show the two calculations</summary>
+<p>Per listed Canadian departure, multiply the base rate of ${{terminalBase}} plus the temporary ${{temporary}} adjustment by weight raised to the power 0.8. Per leg, multiply ${{enroute}} by the square root of weight and by billable kilometres. Round each charge to cents.</p>
+</details>
+<h2>What else does an airline pay?</h2>
+<p>The airport sends a separate bill. <a href="https://coolcode.ca/terminalpulse/results/yvr-airline-fees/">Try Vancouver airport’s landing and terminal fees</a> to see another part of the same trip. This estimate excludes airport and foreign charges, taxes, oceanic services, minimum charges and exemptions. Actual invoices can differ.</p>
+<footer id="source"><p><a href="{{guide}}">NAV CANADA Customer Guide to Charges (PDF)</a>, effective {{effective}}. See B.5 for rules, D for weights, Appendix B for airports and Appendix C for paired flight examples. These are illustrative routes and weights. Your inputs stay in this browser.</p>
+<p><a href="https://www.navcanada.ca/en/corporate/service-charges.aspx">Check current rates</a> · <a href="../aircraft-types/">Compare aircraft sizes</a> · <a href="../">Find planes nearby</a> · <a href="https://coolcode.ca/report/?tool=planehere">Report an issue</a></p></footer>
+</main></body></html>

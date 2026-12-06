@@ -132,6 +132,20 @@ def main():
                 page.locator("#mark").fill("ACA123")
                 page.get_by_role("button",name="Look up mark").click()
                 assert "callsigns" in page.locator("#receipt").inner_text()
+                for width in (320, 1200):
+                    page.set_viewport_size({"width":width, "height":900})
+                    page.goto(f"http://127.0.0.1:{server.server_port}/planehere/navigation-fees/")
+                    assert page.locator("#total").inner_text() == "$2,433.62"
+                    page.locator("#route").select_option(index=1)
+                    page.locator("#direction").select_option("back")
+                    assert page.locator("#total").inner_text() == "$47.46"
+                    page.locator("#weight").fill("7.5")
+                    assert page.locator("#total").inner_text() == ""
+                    page.locator("#weight").fill("100")
+                    assert page.locator("#total").inner_text() == "$54.62"
+                    page.locator("#reset").click()
+                    assert page.locator("#total").inner_text() == "$47.46"
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 assert not errors, errors
                 browser.close()
             print("Plane Here browser checks passed: source fixture, filtering, map/list, privacy, export, errors and mobile layout")

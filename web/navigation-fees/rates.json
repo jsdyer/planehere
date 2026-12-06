@@ -1,0 +1,15 @@
+{
+  "effective": "1 September 2026",
+  "guide": "https://www.navcanada.ca/en/customer-guide-charges-09012026.pdf",
+  "sha256": "9b323e63779cec618a0e88740f8f58d64b724192c9e5c356a8c13d789ed4d94e",
+  "terminalBase": 33.17,
+  "temporary": 2.02,
+  "enroute": 0.03524,
+  "routes": [
+    {"from":"Calgary", "to":"Vancouver", "model":"A319", "weight":70, "km":685, "start":65, "end":65},
+    {"from":"Toronto", "to":"Los Angeles", "model":"A320", "weight":75.5, "km":220, "start":65, "end":0},
+    {"from":"Halifax", "to":"St. John’s", "model":"Embraer 175", "weight":38.8, "km":880, "start":65, "end":35},
+    {"from":"Toronto", "to":"Winnipeg", "model":"737-700", "weight":68, "km":1504, "start":65, "end":65},
+    {"from":"Ottawa", "to":"Washington, DC", "model":"CRJ2", "weight":23.1, "km":103, "start":65, "end":0}
+  ]
+}

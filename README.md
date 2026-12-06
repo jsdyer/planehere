@@ -9,6 +9,7 @@ Choose a viewpoint and select Find aircraft. The list shows aircraft nearest fir
 
 Follow a linked civil airliner model to read its FAA dimensions, or compare two type codes by length, wingspan and engine count. City viewpoints include every Canadian province and territory. Canadian registration marks link to the Transport Canada register.
 Enter a full mark or its first three letters in the registration lookup. Choose a match to see the common make and model in the weekly Transport Canada extract and share the exact mark. A flight callsign alone cannot supply a mark.
+Compare NAV CANADA charges by route and jet weight. Reverse a cross-border flight to see why the Canadian departure fee disappears. These dated examples run locally and are independent of nearby aircraft observations.
 <!-- /coolcode:guide -->
 
 ## What is included
@@ -78,6 +79,11 @@ The browser does not send exact visitor coordinates to the lookup service: it ro
 No account, cookie or saved aircraft history is required. CSV export is local. Public data responses contain aircraft coordinates, never visitor identifiers or API keys. The shared CoolCode aggregate-open counter excludes tool inputs and query parameters.
 
 ## Expand or customize
+
+For [navigation fees](https://coolcode.ca/planehere/navigation-fees/), edit web/navigation-fees/rates.json. Use Appendix C routes with symmetric enroute distance, no oceanic component and a listed Canadian departure airport. A zero endpoint deduction represents a US airport. Check B.5, D and Appendix B before updating rates, examples and the static answer in index.html. Record the guide URL, effective date and PDF SHA-256. Update the expected cents and browser examples in tests, run python3 scripts/navigation_fees.py, the Python and Node suites, scripts/build.py and tests/browser_smoke.py, then publish through main.
+
+The weekly register job also checks the current guide link and PDF digest. It saves a separate day and status in web/registration/data/nav-fees-status.json. A changed or unavailable source keeps the reviewed edition online with a warning until verified. A match confirms file identity only. No tariff is automatically inferred from a replacement document.
+
 
 Edit `web/config.json` to add a new preset without changing application code:
 

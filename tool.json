@@ -8,7 +8,8 @@
     "ADS-B",
     "Halifax",
     "Vancouver",
-    "aviation"
+    "aviation",
+    "NAV CANADA fees"
   ],
   "icon": "plane",
   "url": "/planehere/",
@@ -17,7 +18,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Community ADS-B provides five-minute area snapshots and individual position times. The FAA supplies representative dimensions for selected civil airliners. Transport Canada supplies a separate weekly civil registration make/model extract.",
+    "detail": "Community ADS-B provides five-minute area snapshots and individual position times. The FAA supplies representative dimensions for selected civil airliners. Transport Canada supplies a separate weekly civil registration make/model extract. The dated NAV CANADA guide supplies separate flight fee examples.",
     "probes": [
       {
         "label": "Civil aircraft register checked",

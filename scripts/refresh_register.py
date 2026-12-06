@@ -66,4 +66,7 @@ def refresh():
     print(f"{len(records)} eligible current marks from {count} aircraft rows")
 
 
-if __name__=="__main__":refresh()
+if __name__=="__main__":
+    from navigation_fees import check
+    refresh()
+    check(ROOT / "web")
