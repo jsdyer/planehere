@@ -122,6 +122,13 @@ def main():
                 mark,fields=next(iter(marks.items()))
                 page.goto(page.url.split("aircraft-types/")[0]+"registration/#mark=C-"+mark)
                 page.wait_for_function("model=>document.querySelector('#receipt').textContent.includes(model)",arg=fields[1])
+                page.locator("#mark").fill("C-"+mark[:2])
+                page.locator("#register-form button").click()
+                option=page.locator("#matches a").first
+                selected=option.inner_text().split(" · ")[0]
+                option.click()
+                page.wait_for_function("mark=>document.querySelector('#receipt').textContent.includes(mark)",arg=selected)
+                assert page.locator("#share-mark").is_visible()
                 page.locator("#mark").fill("ACA123")
                 page.get_by_role("button",name="Look up mark").click()
                 assert "callsigns" in page.locator("#receipt").inner_text()

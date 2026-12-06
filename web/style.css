@@ -2,3 +2,12 @@
 input,select,.coordinate-row>div,.aircraft-card>div{min-width:0}.aircraft-card .identity{overflow-wrap:anywhere}
 
 .extra-links,.privacy-short[data-coolcode-commitments]{margin:0 0 1rem}.type-guide{max-width:64rem}.type-guide h1{font-size:clamp(1.8rem,4vw,3rem);color:var(--ink)}.type-guide section{margin:1.75rem 0}.type-guide .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}.type-guide label{font-weight:600}.type-guide select{margin-top:.4rem}.type-guide p,.type-guide li{line-height:1.6}.size-table{max-width:100%;overflow-x:auto}.size-table table{border-collapse:collapse;width:100%;background:white}.size-table td,.size-table th,.size-table caption{padding:.5rem .65rem;text-align:left}.size-table td,.size-table th{border-bottom:1px solid var(--line)}.size-table caption{font-weight:700;text-align:left}.size-table tr:target{background:#e5f4fa}.model-name{margin:.5rem 0}.type-guide [hidden]{display:none}
+
+.type-guide .register-card{padding:clamp(1rem,4vw,2rem);background:white;border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:.6rem;overflow-wrap:anywhere}
+.register-card h2{margin-top:0}
+#register-form{display:flex;align-items:end;gap:.7rem;flex-wrap:wrap}
+#register-form label{flex:1 1 18rem;min-width:0}
+#mark{display:block;width:100%;margin-top:.4rem;border:1px solid var(--muted);padding:.7rem;font:1.2rem monospace;text-transform:uppercase}
+#receipt:not(:empty){padding:.9rem;background:var(--light);font-weight:650}
+#matches{padding:0;list-style:none}
+#matches a{display:block;padding:.6rem 0;border-bottom:1px solid var(--line)}

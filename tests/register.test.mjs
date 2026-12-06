@@ -7,3 +7,10 @@ test("use only a reported Canadian registration",()=>{
   assert.match(lookup({GABC:["Sample","Example"]},"C-GABC"),/Sample · Example/);
   assert.match(lookup({},"C-GABC"),/No matching mark/);
 });
+import {prefixMatches} from "../web/registration/lookup.mjs";
+test("partial Canadian marks keep the country prefix and list all candidates",()=>{
+  const records={GABC:[],GAAA:[],FAAA:[]};
+  assert.deepEqual(prefixMatches(records," c-ga "),["GAAA","GABC"]);
+  assert.deepEqual(prefixMatches(records,"CGAB"),["GABC"]);
+  for(const s of ["GA","C-G","C-GABC","ACA123"])assert.deepEqual(prefixMatches(records,s),[]);
+});
