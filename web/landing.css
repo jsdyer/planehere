@@ -1,0 +1,7 @@
+:root{--navy:#173761;--paper:#f0f6fc;--blue:#175188}
+.masthead{padding-block:.75rem;border-bottom:3px solid #83cfff;flex-wrap:wrap}
+main{padding-top:1rem}.intro{padding-block:0 .75rem;gap:1rem}
+.intro .lead{font-size:clamp(1.6rem,3vw,2.35rem)}.intro-note{font-size:1rem}
+.intro .eyebrow{display:none}.intro h1{font-size:1.45rem;margin-bottom:.35rem}
+.extra-links{margin:.35rem 0 1rem;line-height:1.6}
+@media(max-width:42rem){.masthead{gap:.25rem}.intro{grid-template-columns:1fr;gap:.5rem}.controls{padding:1rem}}
