@@ -1,0 +1,33 @@
+{
+  "method": "Count each aircraft identifier once within 25 nautical miles of the named preset, excluding ground reports and positions over 15 minutes old at retrieval. The live source changes. Only the type totals are retained.",
+  "credit": "Derived from adsb.lol under ODbL 1.0",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "samples": [
+    {
+      "place": "Halifax waterfront",
+      "source": "https://coolcode-visitor-api.jeffdyer.workers.dev/api/planehere/nearby?lat=44.6&lon=-63.6&radius=25",
+      "observed": "2026-12-06T18:39:31.001Z",
+      "retrieved": "2026-12-06T18:39:31.389Z",
+      "counts": {
+        "R66": 1
+      }
+    },
+    {
+      "place": "Vancouver waterfront",
+      "source": "https://coolcode-visitor-api.jeffdyer.workers.dev/api/planehere/nearby?lat=49.3&lon=-123.1&radius=25",
+      "observed": "2026-12-06T18:39:39.500Z",
+      "retrieved": "2026-12-06T18:39:39.957Z",
+      "counts": {
+        "DH3T": 2,
+        "E295": 1,
+        "B77W": 1,
+        "DH8D": 2,
+        "PA34": 1,
+        "B763": 1,
+        "RV10": 1,
+        "C172": 1,
+        "C206": 1
+      }
+    }
+  ]
+}

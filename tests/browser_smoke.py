@@ -41,6 +41,9 @@ def main():
                 page.route("https://tile.openstreetmap.org/**", lambda route: route.abort())
                 page.goto(f"http://127.0.0.1:{server.server_port}/planehere/")
                 page.wait_for_function("!document.getElementById('refresh').disabled")
+                page.click('#mix-example summary')
+                page.wait_for_function("document.getElementById('mix-saved').textContent.includes('5 of 11')")
+                page.click('#mix-example summary')
                 assert not calls
                 page.locator("#refresh").click()
                 page.wait_for_function("document.getElementById('count').textContent === '1 aircraft'")
@@ -48,9 +51,12 @@ def main():
                 assert page.get_by_role("button", name="TEST123", exact=True).count() == 1
                 page.locator("#ground").check()
                 assert page.locator("#count").inner_text() == "2 aircraft"
+                assert 'Unknown type' in page.inner_text('#mix-live')
+                assert '1 of 2' in page.inner_text('#mix-live')
                 assert page.locator(".aircraft-card img").count() == 0
                 page.locator("#filter").fill("E295")
                 assert page.locator("#count").inner_text() == "1 aircraft"
+                assert 'Unknown type' not in page.inner_text('#mix-live')
                 page.locator("#units").select_option("metric")
                 assert "3,658 m" in page.locator(".aircraft-card").inner_text()
                 with page.expect_download() as download_info:

@@ -1,3 +1,4 @@
+import {showMix,examples} from './type-mix.mjs';
 import {validateLocation,validateConfig,visibleAircraft,compass,ageText,csv} from './model.mjs';
 const $=id=>document.getElementById(id);
 const storageKey='coolcode:planehere:viewpoint';
@@ -12,7 +13,7 @@ function updateMap(){
   originMarker.setLatLng([point.lat,point.lon]);rangeCircle.setLatLng([point.lat,point.lon]).setRadius(Number($('radius').value)*1852);
   map.fitBounds(rangeCircle.getBounds(),{padding:[18,18],maxZoom:12});
 }
-function resetResults(){if(controller){controller.abort();controller=null;$('refresh').disabled=false;$('refresh').textContent='Find aircraft';}snapshot=null;selectedHex=null;visible=[];markers?.clearLayers();$('count').textContent='— aircraft';$('observed').textContent='No observations loaded for this viewpoint';$('export').disabled=true;empty('Ready for a new view','Choose Find aircraft to load observations for this area.');status('Viewpoint changed. Choose Find aircraft to look here.');}
+function resetResults(){$('mix-live').replaceChildren();$('mix-caption').textContent='Choose Find aircraft to count the types in your list.';if(controller){controller.abort();controller=null;$('refresh').disabled=false;$('refresh').textContent='Find aircraft';}snapshot=null;selectedHex=null;visible=[];markers?.clearLayers();$('count').textContent='— aircraft';$('observed').textContent='No observations loaded for this viewpoint';$('export').disabled=true;empty('Ready for a new view','Choose Find aircraft to load observations for this area.');status('Viewpoint changed. Choose Find aircraft to look here.');}
 function empty(title,body){const e=text('div','','empty');e.append(text('h3',title),text('p',body));$('aircraft-list').replaceChildren(e);}
 function selectAircraft(hex){selectedHex=hex;for(const card of document.querySelectorAll('.aircraft-card'))card.classList.toggle('selected',card.dataset.hex===hex);const a=visible.find(v=>v.hex===hex);if(a&&map)map.panTo([a.lat,a.lon]);}
 function measurement(value,kind){if(value===null||value===undefined)return 'Not reported';const metric=$('units').value==='metric';return kind==='altitude'?`${number(metric?value*.3048:value)} ${metric?'m':'ft'}`:`${number(metric?value*1.852:value)} ${metric?'km/h':'kt'}`;}
@@ -23,6 +24,7 @@ function render(){
   markers?.clearLayers();$('aircraft-list').replaceChildren();$('count').textContent=`${visible.length} aircraft`;$('export').disabled=!visible.length;
   const capture=Date.parse(snapshot.fetched_at),source=Date.parse(snapshot.data.source_at);
   $('observed').textContent=`Source observation ${new Date(source).toLocaleString()} · retrieved ${ageText((Date.now()-capture)/1000)}. Positions below have their own times.`;
+  showMix(visible.map(a=>a.aircraft_type),typeDirectory,'One count per aircraft identifier in the filtered list, including unknown types. The bars show each share of that list.');
   if(!visible.length)empty('No matching aircraft reported','Try a larger radius or include aircraft on the ground. A clear list can also mean limited receiver coverage or observations older than 15 minutes.');
   for(const a of visible){
     const card=text('article','','aircraft-card');card.dataset.hex=a.hex;if(a.hex===selectedHex)card.classList.add('selected');
@@ -90,9 +92,10 @@ function initMap(){
 }
 async function boot(){
   try{
-    fetch('./airliners.json').then(r => r.ok ? r.json() : null).then(data => {
+    const directoryReady=fetch('./airliners.json').then(r => r.ok ? r.json() : null).then(data => {
       if (data?.types) { typeDirectory = data.types; if (snapshot) render(); }
     }).catch(() => { /* Raw aircraft codes remain usable without the reference file. */ });
+    directoryReady.finally(()=>examples(()=>typeDirectory));
     const response=await fetch('./config.json');if(!response.ok)throw new Error('Place configuration could not be loaded.');config=validateConfig(await response.json());
     $('place').replaceChildren();for(const p of config.presets){const opt=text('option',p.name);opt.value=p.id;$('place').append(opt);}const custom=text('option','Custom coordinates');custom.value='custom';$('place').append(custom);
     $('place').value=config.defaultPlace;$('radius').value=config.defaultRadiusNm;applyPoint(config.presets.find(p=>p.id===config.defaultPlace));

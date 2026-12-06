@@ -5,6 +5,7 @@ Identify nearby aircraft from community ADS-B observations. Choose a Canadian ci
 The public interface is a static GitHub Pages app at **https://coolcode.ca/planehere/**. Its read-only Cloudflare gateway is in `services/gateway.js`. Aircraft data is from [adsb.lol](https://www.adsb.lol/) under the [Open Database Licence 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The map uses OpenStreetMap and vendored Leaflet (licence in `web/vendor/LEAFLET-LICENSE`).
 
 <!-- coolcode:guide -->
+Compare the reported types in your filtered list with two saved December 2026 examples. A type can suggest a common use, but the observations cannot establish the purpose of a trip.
 Choose a viewpoint and select Find aircraft. The list shows aircraft nearest first; bearing points from you toward the reported position, while track describes the aircraft's movement. Area observations may be cached for five minutes, and positions older than 15 minutes are hidden. Barometric altitude is not height above your building. Coverage is incomplete; this is a discovery tool, not aviation navigation.
 
 Follow a linked civil airliner model to read its FAA dimensions, or compare two type codes by length, wingspan and engine count. City viewpoints include every Canadian province and territory. Canadian registration marks link to the Transport Canada register.
@@ -79,6 +80,11 @@ The browser does not send exact visitor coordinates to the lookup service: it ro
 No account, cookie or saved aircraft history is required. CSV export is local. Public data responses contain aircraft coordinates, never visitor identifiers or API keys. The shared CoolCode aggregate-open counter excludes tool inputs and query parameters.
 
 ## Expand or customize
+
+The type breakdown counts each identifier in the current filtered list once. Unknowns stay in the denominator. See `web/type-mix.mjs` for the category rules. Review FAA Order JO 7360.1K and the local airliner guide before adding a civil designator. The guide match takes precedence. Other reported codes remain visible.
+
+The dated examples at `#type-mix` are separate from current observations. `web/type-example.json` preserves aggregate counts, times and source links. To add a sample, capture a response from the linked public endpoint, apply `visibleAircraft` at retrieval time with the named preset and its documented radius, then count the reported aircraft type codes. Store only totals by code, place, source and timestamp. Keep the original examples, review dates in the page and guide, and run the tests and build before publishing. Changing categories can change group labels for saved examples. The raw counts remain available.
+
 
 For [navigation fees](https://coolcode.ca/planehere/navigation-fees/), edit web/navigation-fees/rates.json. Use Appendix C routes with symmetric enroute distance, no oceanic component and a listed Canadian departure airport. A zero endpoint deduction represents a US airport. Check B.5, D and Appendix B before updating rates, examples and the static answer in index.html. Record the guide URL, effective date and PDF SHA-256. Update the expected cents and browser examples in tests, run python3 scripts/navigation_fees.py, the Python and Node suites, scripts/build.py and tests/browser_smoke.py, then publish through main.
 

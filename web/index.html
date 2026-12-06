@@ -7,14 +7,15 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="./vendor/leaflet.css"><link rel="stylesheet" href="./style.css">
 {{VISIT_COUNTER}}
-<script defer src="./vendor/leaflet.js"></script><script type="module" src="./app.mjs"></script>
+<script defer src="./vendor/leaflet.js"></script><script type="module" src="./app.mjs?v=mix"></script>
+<link rel="stylesheet" href="./type-mix.css">
 </head>
 <body data-tool-id="{{TOOL_ID}}">
 <a class="skip" href="#lookup">Skip to aircraft lookup</a>
 <header class="masthead"><a href="https://coolcode.ca/" class="brand">CoolCode <span>/ field kit</span></a><span class="source-label">Public aircraft observations</span></header>
 <main>
 <section class="intro"><div><p class="eyebrow">Look up. Find out.</p><h1>{{TITLE}}</h1><p class="lead">What is that plane?<br>Find the aircraft near you.</p></div><p class="intro-note">Choose a place, then look for a callsign, direction and altitude. Every position has a time—aircraft may have moved since it was reported.</p></section>
-<p class="extra-links"><a href="./registration/">Look up a Canadian registration mark</a> · <a href="./aircraft-types/">Look up or compare airliner type codes</a> · <a href="./navigation-fees/">What do airlines pay NAV CANADA per flight?</a> · <a href="https://coolcode.ca/terminalpulse/">Compare Canadian airport passenger history</a></p>
+<p class="extra-links"><a href="#type-mix">Which aircraft types are most common?</a> · <a href="./registration/">Look up a Canadian registration mark</a> · <a href="./aircraft-types/">Look up or compare airliner type codes</a> · <a href="./navigation-fees/">What do airlines pay NAV CANADA per flight?</a> · <a href="https://coolcode.ca/terminalpulse/">Compare Canadian airport passenger history</a></p>
 <p class="privacy-short" data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
 <section class="workspace" aria-label="Aircraft finder">
 <aside class="controls">
@@ -36,6 +37,11 @@
 <p class="map-help">Map markers show reported positions, not predicted positions. Select a marker or an aircraft below for details.</p>
 <div id="status" class="status" role="status" aria-live="polite">Ready when you are. Select a place and choose Find aircraft.</div>
 <div class="result-toolbar"><p id="observed">No observations loaded</p><button id="export" class="secondary" disabled>Export visible aircraft</button></div>
+<section id="type-mix" aria-labelledby="mix-title"><h2 id="mix-title">Are these airline flights or private trips?</h2>
+<p id="mix-caption">Choose Find aircraft to count the types in your list.</p><div id="mix-live"></div>
+<p>A model gives a clue. An airliner can carry passengers or freight. A small plane can be on a lesson, a paid charter or a personal trip. The observations cannot confirm the purpose. Codes outside the guide and reviewed families stay separate from missing types. Receiver coverage varies. A single view cannot establish what is typical.</p>
+<details id="mix-example"><summary>Compare saved Halifax and Vancouver examples from December 6, 2026</summary>
+<div id="mix-saved">Opening the saved examples…</div><p><a href="./type-example.json">Saved type counts and sources (JSON)</a> · <a href="https://www.faa.gov/documentLibrary/media/Order/FAA_Order_JO_7360.1K_Aircraft_Type_Designators.pdf">FAA type codes (PDF)</a></p></details></section>
 <div id="aircraft-list" class="aircraft-list"><div class="empty"><h3>The sky, with context</h3><p>Aircraft will appear here, nearest first. This view uses community receiver coverage, so some aircraft will be missing.</p></div></div>
 </div></section>
 <section class="explainer"><div><h2>How to read the sky</h2><p><strong>Bearing</strong> is the compass direction from your viewpoint to the last reported aircraft position. <strong>Track</strong> is the direction the aircraft is moving. The map points north at the top.</p><p>Reported barometric altitude is an aviation measurement, not height above your roof or local ground. A type such as <a href="./aircraft-types/regional-jets/#E295">E295 identifies an Embraer E195-E2</a>. Route origin and destination are not inferred.</p></div><div><h2>Freshness, coverage & privacy</h2><p>Area observations are shared for up to five minutes to stay within the free data allowance. This page does not poll in the background. Positions older than 15 minutes are hidden. Check each aircraft’s age before interpreting its location.</p><p><a href="https://natural-resources.canada.ca/earth-sciences/geography/place-names">Natural Resources Canada</a> supplies the added city reference points. Lookups send an area rounded to 0.1° to CoolCode and adsb.lol. OpenStreetMap receives map tile requests. Saving a viewpoint is optional and stores its exact coordinates only in this browser. Use Forget saved viewpoint to remove it.</p><p>This is a public discovery tool, not an aviation navigation or safety service.</p></div></section>
