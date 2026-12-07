@@ -6,7 +6,7 @@ The public interface is a static GitHub Pages app at **https://coolcode.ca/plane
 
 <!-- coolcode:guide -->
 Compare the reported types in your filtered list with two saved December 2026 examples. A type can suggest a common use, but the observations cannot establish the purpose of a trip.
-Choose a viewpoint and select Find aircraft. The list shows aircraft nearest first; bearing points from you toward the reported position, while track describes the aircraft's movement. Area observations may be cached for five minutes, and positions older than 15 minutes are hidden. Barometric altitude is not height above your building. Coverage is incomplete; this is a discovery tool, not aviation navigation.
+Toronto opens with nearby aircraft already requested. To change areas or use a saved viewpoint, choose Find aircraft. The list shows aircraft nearest first; bearing points from you toward the reported position, while track describes the aircraft's movement. Area observations may be cached for five minutes, and positions older than 15 minutes are hidden. Barometric altitude is not height above your building. Coverage is incomplete; this is a discovery tool, not aviation navigation.
 
 Follow a linked civil airliner model to read its FAA dimensions, or compare two type codes by length, wingspan and engine count. City viewpoints include every Canadian province and territory. Canadian registration marks link to the Transport Canada register.
 Enter a full mark or its first three letters in the registration lookup. Choose a match to see the common make and model in the weekly Transport Canada extract and share the exact mark. A flight callsign alone cannot supply a mark.
@@ -23,7 +23,7 @@ Compare NAV CANADA charges by route and jet weight. Reverse a cross-border fligh
 - Shared five-minute area cache, atomic daily request budget, concurrent-fetch lease and upstream cooldown.
 - No route guesses: missing callsigns, model codes, registration or altitude are marked as unreported.
 
-The page never manufactures sample aircraft when the source is unavailable. Its initial empty state makes no ADS-B request. Editing either coordinate immediately clears the previous list, map pins and export, even while the new value is incomplete. Finish the edit to move the map and select Find aircraft to load observations. Failed refreshes at the same viewpoint leave any prior in-tab observation visible with its original dates. Old positions disappear according to the configured age limit.
+The page never manufactures sample aircraft when the source is unavailable. A first visit requests the public default area once using the shared cache. Change defaultPlace in web/config.json to choose another configured city. A saved personal viewpoint takes precedence and waits for Find aircraft before a lookup. There is no automatic device location request or background polling. Editing either coordinate immediately clears the previous list, map pins and export, even while the new value is incomplete. Finish the edit to move the map and select Find aircraft to load observations. Failed refreshes at the same viewpoint leave any prior in-tab observation visible with its original dates. Old positions disappear according to the configured age limit.
 
 ## Airliner reference and city viewpoints
 

@@ -36,6 +36,11 @@ def main():
                 fail = {"enabled": False}
                 def api(route):
                     calls.append(route.request.url)
+                    if "lat=43.7" in route.request.url:
+                        toronto = json.loads(json.dumps(sample))
+                        toronto["data"]["aircraft"] = [dict(sample["data"]["aircraft"][0],lat=43.7,lon=-79.4,callsign="TORONTO")]
+                        route.fulfill(json=toronto)
+                        return
                     route.fulfill(status=503 if fail["enabled"] else 200, content_type="application/json", body=json.dumps({"error":{"message":"Source resting for test"}} if fail["enabled"] else sample))
                 page.route("**/api/planehere/nearby?*", api)
                 page.route("https://tile.openstreetmap.org/**", lambda route: route.abort())
@@ -44,7 +49,15 @@ def main():
                 page.click('#mix-example summary')
                 page.wait_for_function("document.getElementById('mix-saved').textContent.includes('5 of 11')")
                 page.click('#mix-example summary')
-                assert not calls
+                page.get_by_role("button",name="TORONTO",exact=True).wait_for()
+                assert len(calls)==1 and "lon=-79.4" in calls[0]
+                assert page.input_value("#place")=="toronto"
+                page.select_option("#place","halifax")
+                page.click("#save-place")
+                page.reload()
+                page.wait_for_function("!document.getElementById('refresh').disabled")
+                assert page.input_value("#place")=="custom" and len(calls)==1
+                calls.clear()
                 page.locator("#refresh").click()
                 page.wait_for_function("document.getElementById('count').textContent === '1 aircraft'")
                 assert 'lat=44.6' in calls[0] and 'lon=-63.6' in calls[0]

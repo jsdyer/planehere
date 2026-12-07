@@ -123,6 +123,9 @@ async function boot(){
     $('save-place').addEventListener('click',()=>{try{const p=validateLocation($('lat').value,$('lon').value);localStorage.setItem(storageKey,JSON.stringify(p));$('save-status').textContent='Viewpoint saved only in this browser.';$('forget-place').hidden=false;}catch(error){$('save-status').textContent=error.message||'Browser storage is unavailable.';}});
     $('forget-place').addEventListener('click',()=>{try{localStorage.removeItem(storageKey);$('save-status').textContent='Saved viewpoint removed.';$('forget-place').hidden=true;}catch{$('save-status').textContent='Browser storage is unavailable.';}});
     $('export').addEventListener('click',()=>{render();if(!snapshot||!visible.length)return;const blob=new Blob([csv(snapshot,visible)],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`planehere-${snapshot.fetched_at.slice(0,10)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+    // The default is public and cacheable. A saved personal point needs an explicit lookup.
+    if($('place').value!=='custom')void lookup();
+    else status('Saved viewpoint restored. Choose Find aircraft to look here.');
     setInterval(()=>{if(snapshot&&!document.activeElement?.closest('.aircraft-list'))render();},30000);
   }catch(error){status(error.message,true);}
 }

@@ -26,7 +26,7 @@
 <button type="button" class="secondary" id="locate">Use my location</button>
 <label for="radius">Search radius</label><select id="radius"><option value="10">10 nautical miles · 19 km</option><option value="25" selected>25 nautical miles · 46 km</option><option value="50">50 nautical miles · 93 km</option></select>
 <button class="primary" id="refresh" disabled>Find aircraft</button>
-<p class="privacy-short">Only a rounded area is sent for lookup. Your exact location stays in this tab. Aircraft observations load when you choose Find aircraft.</p>
+<p class="privacy-short">Toronto loads automatically. For a saved viewpoint or another area, choose Find aircraft. Lookups send a rounded area. Device location is optional.</p>
 </form>
 <div class="filters"><h2>Refine this view</h2><label for="filter">Callsign, registration, type code or model</label><input id="filter" type="search" placeholder="e.g. ACA, Dash 8, A320" maxlength="40"><label class="check"><input id="ground" type="checkbox"> Include aircraft on the ground</label><label for="units">Altitude and speed</label><select id="units"><option value="aviation">Feet / knots</option><option value="metric">Metres / km/h</option></select></div>
 <div class="save-actions"><button class="secondary" id="save-place" disabled>Save this viewpoint</button><button class="text-button" id="forget-place" hidden>Forget saved viewpoint</button><p id="save-status" role="status"></p></div>
@@ -35,7 +35,7 @@
 <div class="map-head"><div><span class="eyebrow">Around your viewpoint</span><h2 id="view-title">Choose a place to begin</h2></div><span class="count" id="count">— aircraft</span></div>
 <div id="map" role="region" aria-label="Aircraft position map"></div>
 <p class="map-help">Map markers show reported positions, not predicted positions. Select a marker or an aircraft below for details.</p>
-<div id="status" class="status" role="status" aria-live="polite">Ready when you are. Select a place and choose Find aircraft.</div>
+<div id="status" class="status" role="status" aria-live="polite">Opening the aircraft map…</div>
 <div class="result-toolbar"><p id="observed">No observations loaded</p><button id="export" class="secondary" disabled>Export visible aircraft</button></div>
 <section id="type-mix" aria-labelledby="mix-title"><h2 id="mix-title">Are these airline flights or private trips?</h2>
 <p id="mix-caption">Choose Find aircraft to count the types in your list.</p><div id="mix-live"></div>
