@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-10T12:20:33Z",
-  "source_modified_at": "2026-12-09T16:44:58Z",
-  "aircraft_rows": 34932,
-  "records": 19176,
+  "checked_at": "2026-12-11T03:33:49Z",
+  "source_modified_at": "2026-12-10T16:47:13Z",
+  "aircraft_rows": 34930,
+  "records": 19175,
   "source": "https://wwwapps.tc.gc.ca/Saf-Sec-Sur/2/CCARCS-RIACC/download/ccarcsdb.zip",
-  "sha256": "678e0a4b6d105b1afc0929c088528fcf9dfac31d3f242a195cb8da6de5aefc07"
+  "sha256": "2eb914a83478eedcd5f0aab6688184306a01c2333be32a2333544b88f3ac6cdb"
 }
