@@ -13,7 +13,7 @@
 <a class="skip" href="#choices">Skip to airport comparison</a>
 <header class="masthead"><a href="https://coolcode.ca/" class="brand">CoolCode <span>/ field kit</span></a><span class="source-label">Public aircraft observations</span></header>
 <main>
-<nav class="plane-tabs" aria-label="Plane Here views"><a href="../">Nearby aircraft</a><a href="./" aria-current="page">Airport traffic</a></nav>
+<nav class="plane-tabs" aria-label="Plane Here views"><a href="../">Nearby aircraft</a><a href="./" aria-current="page">Airport traffic</a><a href="../world-airports/">World airports</a></nav>
 <section class="intro">
   <div><h1>{{TITLE}}</h1><p class="lead">Which airport was busier?</p></div>
   <p class="intro-note">A training circuit can add to the count even when no passengers go anywhere.</p>
@@ -39,6 +39,7 @@
         <div class="side-a" id="summary-a"></div><div class="side-b" id="summary-b"></div>
       </div>
       <p id="difference"></p>
+      <p id="passenger-link"></p>
       <div class="plot">
         <svg id="chart" role="img" aria-label="Monthly comparison"></svg>
         <input id="cursor" type="range" min="0" step="1" aria-label="Select month on the chart">

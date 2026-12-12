@@ -115,6 +115,13 @@ def build(root=ROOT):
         }] if on_coolcode else []
         traffic.write_text(add_search_metadata(content, dict(tool,url=address,description=summary),
                                                category="EducationalApplication", datasets=datasets))
+        world = stage / "world-airports/index.html"
+        content = world.read_text().replace("{{TOOL_ID}}",escape(slug))
+        for k,v in reporting.items():
+            content = content.replace(k,v)
+        description = "Compare airport distances, elevation and runway lengths around the world."
+        world.write_text(add_search_metadata(content, dict(tool,url=tool["url"]+"world-airports/",
+                                                           description=description),category="EducationalApplication"))
         index.write_text(page, encoding="utf-8")
         (stage / ".nojekyll").touch()
         add_tool_navigation(stage)

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare world airports · Plane Here · CoolCode</title>
+<meta name="description" content="Compare airport distances, elevation and runway lengths around the world.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../landing.css">
+<link rel="stylesheet" href="../airport-traffic/traffic.css"><link rel="stylesheet" href="./world.css">
+{{VISIT_COUNTER}}
+<script type="module" src="./world.mjs"></script>
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+<a class="skip" href="#choices">Skip to airport comparison</a>
+<header class="masthead"><a href="https://coolcode.ca/" class="brand">CoolCode <span>/ field kit</span></a><span class="source-label">Public aircraft observations</span></header>
+<main>
+<nav class="plane-tabs" aria-label="Plane Here views"><a href="../">Nearby aircraft</a><a href="../airport-traffic/">Airport traffic</a><a href="./" aria-current="page">World airports</a></nav>
+<section class="intro">
+  <div><h1>Plane Here</h1><p class="lead">How far apart are two airports?</p></div>
+  <p class="intro-note">Compare airports worldwide by distance, elevation and runway length. The Airport traffic tab covers Canadian aircraft movements.</p>
+</section>
+<p class="privacy-short" data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
+<p id="status" role="status">Opening the airport directory…</p>
+<div id="activity" class="traffic-layout" hidden>
+<section class="panel" aria-labelledby="choices">
+  <div class="toolbar"><h2 id="choices">Compare airports</h2><a id="share">Link to this pair</a></div>
+  <div class="pair">
+    <div><label class="tag-a">First airport<input id="a" type="search" placeholder="City, code or country" autocomplete="off"></label><div id="options-a" class="options"></div></div>
+    <div><label class="tag-b">Second airport<input id="b" type="search" placeholder="Try Edinburgh or EDI" autocomplete="off"></label><div id="options-b" class="options"></div></div>
+  </div>
+  <div id="suggestions" class="examples"></div>
+  <p id="distance" aria-live="polite"></p>
+  <svg id="globe" viewBox="0 0 720 360" role="img" aria-label="Airport locations"></svg>
+  <p class="note">The curve shows the shortest distance on a sphere. Flights can take different paths and a direct service may not exist.</p>
+  <div class="toolbar"><button type="button" id="swap">Swap airports</button><button type="button" id="random">Surprise me</button><label><input type="checkbox" id="imperial"> Miles and feet</label></div>
+</section>
+<section class="panel" aria-labelledby="facts">
+  <h2 id="facts">On the ground</h2>
+  <div id="profiles"></div>
+  <p id="gap"></p>
+  <button type="button" class="primary" id="runways">Compare runways</button>
+  <p class="note">This button sends the two airport codes to AirportMiles. Search and map comparisons stay in your browser.</p>
+  <div id="result" aria-live="polite"></div>
+</section>
+</div>
+<p class="note">Airport positions and runways from OurAirports via <a href="https://airportmiles.com/api">AirportMiles</a>. City names also use Wikidata. <a href="https://www.naturalearthdata.com/">Made with Natural Earth</a>. For exploration only. Check current aeronautical publications for flight planning.</p>
+</main>
+</body></html>

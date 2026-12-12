@@ -22,6 +22,9 @@ jobs:
           persist-credentials: false
       - name: Refresh monthly airport movements
         run: python3 scripts/airport_traffic.py
+      - name: Refresh the public AirportMiles directory
+        run: |
+          python3 scripts/world_airports.py || echo "::warning::Directory refresh failed. Keeping the saved world airports."
       - name: Check coverage and validate the site
         run: |
           python3 -m unittest discover -s tests -p 'test_traffic.py'
@@ -30,7 +33,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- web/airport-traffic/data/status.json web/airport-traffic/data/traffic.json
+          git add -- web/airport-traffic/data/status.json web/airport-traffic/data/traffic.json web/world-airports/directory.json
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh monthly airport movements'
             gh auth setup-git

@@ -1,0 +1,19 @@
+#activity{align-items:start}
+#globe{display:block;width:100%;background:#edf6fc url(land.svg) center/contain no-repeat;border-radius:.85rem}
+#distance{font-size:clamp(1.2rem,2.8vw,1.72rem);font-weight:750;letter-spacing:-.025em;margin-bottom:.5rem}
+.note,#status{font-size:.89rem;color:var(--muted);line-height:1.5}
+.options:not(:empty){margin:.4rem 0;padding:.25rem;border:1px solid var(--line);border-radius:.55rem;max-height:15rem;overflow:auto}
+.options button{width:100%;text-align:left;font-size:.93rem;font-weight:550;border:none;padding:.55rem}
+.options button:hover,.options button:focus{background:#e3edf7}
+#suggestions{display:flex}
+#profiles article{margin-top:1rem;padding:.9rem;border-radius:.6rem;background:#eaf4fc;border-left:4px solid var(--a)}
+#profiles article+article{background:#fff3e9;border-color:var(--b)}
+#profiles p,#result p{margin:.3rem 0;font-size:.94rem}
+#profiles h3,#result h3{font-size:1rem;margin:.25rem 0;line-height:1.45}
+#profiles button{background:none;border:none;text-decoration:underline;text-underline-offset:.15rem;font-size:.87rem;padding:.35rem 0;color:#075680}
+#result ul{padding-left:1.1rem;font-size:.92rem}
+#result li{margin:.6rem 0}
+#result .bar{display:block;margin-top:.32rem;height:6px;border-radius:4px;background:var(--a)}
+#result section+section .bar{background:var(--b)}
+@media(max-width:35rem){.pair{display:block}.pair>div+div{margin-top:.8rem}}
+#imperial{display:inline-block;width:1.1rem;height:1.1rem;min-height:0;vertical-align:middle;margin:.2rem}

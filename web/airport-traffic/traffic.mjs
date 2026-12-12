@@ -152,6 +152,12 @@ function init(data,config) {
       else note=higher+' recorded '+format(delta,metric)+' more '+({total:'',local:'local ',itinerant:'itinerant '})[metric]+'movement'+(delta===1?'':'s')+'.';
     }
     $('difference').textContent=when+' · '+note;
+    const matched=pair().filter(item=>config.terminalPulse?.[item.id]);
+    const passenger=new URLSearchParams({group:'Annual passenger movements'});
+    matched.forEach((item,j)=>passenger.set(j?'against':'airport','annual-'+config.terminalPulse[item.id]));
+    const title=matched.length?' at '+matched.map(shortName).join(' and '):' in Canada';
+    $('passenger-link').replaceChildren(link('See annual passenger counts'+title+' in Terminal Pulse',
+      'https://coolcode.ca/terminalpulse/?'+passenger+'#traffic'),'. It counts people boarding and leaving aircraft.');
     $('rank-caption').textContent=label+' · '+when;
     board();redraw();
     $('edition').textContent=when+' · Select a figure to chart that measure.';

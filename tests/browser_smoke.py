@@ -170,6 +170,8 @@ def main():
                     page.set_viewport_size({"width":width,"height":900})
                     page.goto(f"http://127.0.0.1:{server.server_port}/planehere/airport-traffic/?a=5100&b=169&month=2026-09")
                     page.wait_for_selector("#activity")
+                    passenger=page.locator("#passenger-link a").get_attribute('href')
+                    assert "airport=annual-Langley" in passenger and "against=annual-Vancouver" in passenger
                     assert "4,934" in page.inner_text("#summary-a")
                     assert "26,335" in page.inner_text("#summary-b")
                     page.select_option("#metric","share")
@@ -199,6 +201,34 @@ def main():
                     assert page.is_visible("#inspect")
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                     page.screenshot(path=str(screenshots / f"traffic-{width}.png"),full_page=True)
+                profiles=[]
+                def runway(route):
+                    code=route.request.url.split('/')[-1].split('.')[0].upper()
+                    profiles.append(code)
+                    route.fulfill(json={"airport":{"iata":code,"runways":[{"ids":"01/19","lengthM":3200 if code=='YVR' else 2500}]}})
+                page.route("https://airportmiles.com/**",runway)
+                for width in (320,1280):
+                    profiles.clear()
+                    page.set_viewport_size({"width":width,"height":900})
+                    page.goto(f"http://127.0.0.1:{server.server_port}/planehere/world-airports/")
+                    page.wait_for_selector('#activity')
+                    assert 'GLA' in page.inner_text('#distance')
+                    page.fill('#b','edinburg')
+                    page.press('#b','Enter')
+                    assert 'b=EDI' in page.url
+                    assert not profiles
+                    page.click('#runways')
+                    page.wait_for_selector('#result li')
+                    assert '700 m' in page.inner_text('#result')
+                    assert sorted(profiles)==['EDI','YVR']
+                    page.click('#imperial')
+                    assert 'mi' in page.inner_text('#distance')
+                    page.click('#swap')
+                    page.reload()
+                    page.wait_for_selector('#activity')
+                    assert 'a=EDI' in page.url and page.is_checked('#imperial')
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    page.screenshot(path=str(screenshots / f"world-{width}.png"),full_page=True)
                 assert len(calls)==start_count
                 assert not errors, errors
                 browser.close()
