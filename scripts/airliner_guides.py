@@ -58,7 +58,7 @@ def build_guides(stage, tool):
     (directory / "index.html").write_text(page("Civil airliner type codes and size comparison", desc, content, "../", base + routes[1] if base else ""), encoding="utf8")
     register_page(stage,base,page)
     publish(stage, base)
-    routes.extend(["registration/", "navigation-fees/"])
+    routes.extend(["registration/", "navigation-fees/", "airport-traffic/"])
     if base:
         sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
         for route in routes:

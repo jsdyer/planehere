@@ -1,0 +1,7 @@
+{
+  "examples": [
+    {"label": "Langley and Vancouver", "a": "5100", "b": "169", "metric": "total"},
+    {"label": "Boundary Bay and Pearson", "a": "5069", "b": "161", "metric": "local"},
+    {"label": "Halifax and Moncton", "a": "21", "b": "91", "metric": "share"}
+  ]
+}

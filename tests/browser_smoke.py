@@ -165,6 +165,41 @@ def main():
                     page.locator("#reset").click()
                     assert page.locator("#total").inner_text() == "$47.46"
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                start_count = len(calls)
+                for width in (320,1280):
+                    page.set_viewport_size({"width":width,"height":900})
+                    page.goto(f"http://127.0.0.1:{server.server_port}/planehere/airport-traffic/?a=5100&b=169&month=2026-09")
+                    page.wait_for_selector("#activity")
+                    assert "4,934" in page.inner_text("#summary-a")
+                    assert "26,335" in page.inner_text("#summary-b")
+                    page.select_option("#metric","share")
+                    assert "43.4%" in page.inner_text("#summary-a")
+                    assert "0.2%" in page.inner_text("#summary-b")
+                    assert page.locator("#chart path").count()==2
+                    page.locator("#cursor").press("ArrowLeft")
+                    assert "month=2026-08" in page.url
+                    page.click("#newer")
+                    page.fill("#filter","abbotsford")
+                    page.click("#into-b")
+                    page.locator(".rank-row").first.click()
+                    assert page.input_value("#b")=="1"
+                    page.reload()
+                    page.wait_for_selector("#activity")
+                    assert page.input_value("#b")=="1"
+                    assert page.input_value("#metric")=="share"
+                    with page.expect_download() as download:
+                        page.click("#download")
+                    assert "Langley" in download.value.path().read_text()
+                    page.click("#play")
+                    page.click("#play")
+                    assert page.inner_text("#play")=="Play history"
+                    page.click("#another")
+                    page.locator("#answers button").first.click()
+                    assert "recorded" in page.inner_text("#outcome")
+                    assert page.is_visible("#inspect")
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    page.screenshot(path=str(screenshots / f"traffic-{width}.png"),full_page=True)
+                assert len(calls)==start_count
                 assert not errors, errors
                 browser.close()
             print("Plane Here browser checks passed: source fixture, filtering, map/list, privacy, export, errors and mobile layout")

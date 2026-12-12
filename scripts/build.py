@@ -94,6 +94,27 @@ def build(root=ROOT):
             raise ValueError("Unresolved template placeholder in web/index.html")
         build_guides(stage, tool)
         page = add_search_metadata(page, tool)
+        traffic = stage / "airport-traffic/index.html"
+        check = json.loads((traffic.parent / "data/status.json").read_text())
+        summary = (f"Compare {check['airports']} Canadian airports from {check['first']} to "
+                   f"{check['latest']}. See initial takeoffs, final landings and local movements.")
+        content = traffic.read_text().replace("{{DESCRIPTION}}", escape(summary,quote=True))
+        content = content.replace("{{TOOL_ID}}",escape(slug)).replace("{{TITLE}}",escape(tool["title"]))
+        for k,v in reporting.items():
+            content = content.replace(k,v)
+        address = tool["url"] + "airport-traffic/"
+        datasets = [{
+            "@type": "Dataset", "@id": "https://coolcode.ca" + address + "#monthly",
+            "name": "Monthly aircraft movements at Canadian airports",
+            "description": summary, "isBasedOn": check["source"],
+            "creator": {"@type": "Organization","name":"Statistics Canada"},
+            "temporalCoverage": check["first"] + "/" + check["latest"],
+            "license": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+            "distribution": {"@type":"DataDownload", "encodingFormat":"application/json",
+                             "contentUrl":"https://coolcode.ca"+address+"data/traffic.json"},
+        }] if on_coolcode else []
+        traffic.write_text(add_search_metadata(content, dict(tool,url=address,description=summary),
+                                               category="EducationalApplication", datasets=datasets))
         index.write_text(page, encoding="utf-8")
         (stage / ".nojekyll").touch()
         add_tool_navigation(stage)

@@ -1,0 +1,50 @@
+name: Refresh airport traffic
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '38 16 * * 4'
+permissions:
+  contents: read
+concurrency:
+  group: monthly-airport-traffic
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Refresh monthly airport movements
+        run: python3 scripts/airport_traffic.py
+      - name: Check coverage and validate the site
+        run: |
+          python3 -m unittest discover -s tests -p 'test_traffic.py'
+          python3 scripts/build.py
+      - name: Save validated public airport counts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- web/airport-traffic/data/status.json web/airport-traffic/data/traffic.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh monthly airport movements'
+            gh auth setup-git
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+  publish:
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Request the normal tested Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"

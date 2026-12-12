@@ -1,7 +1,7 @@
 {
   "id": "planehere",
   "title": "Plane Here",
-  "description": "Identify nearby aircraft from dated observations, decode common airliner type codes and compare aircraft sizes.",
+  "description": "Identify nearby aircraft, compare Canadian airport traffic by month and explore common airliner sizes.",
   "category": "field-kit",
   "tags": [
     "aircraft",
@@ -9,7 +9,10 @@
     "Halifax",
     "Vancouver",
     "aviation",
-    "NAV CANADA fees"
+    "NAV CANADA fees",
+    "airport traffic",
+    "aircraft movements",
+    "Langley"
   ],
   "icon": "plane",
   "url": "/planehere/",
@@ -18,7 +21,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Community ADS-B provides five-minute area snapshots and individual position times. The FAA supplies representative dimensions for selected civil airliners. Transport Canada supplies a separate weekly civil registration make/model extract. The dated NAV CANADA guide supplies separate flight fee examples.",
+    "detail": "Community ADS-B provides five-minute area snapshots and individual position times. The FAA supplies representative dimensions for selected civil airliners. Transport Canada supplies a separate weekly civil registration make/model extract. The dated NAV CANADA guide supplies separate flight fee examples. Statistics Canada reports monthly airport movements by class of operation.",
     "probes": [
       {
         "label": "Civil aircraft register checked",
@@ -32,9 +35,22 @@
           ],
           "unit": "type-certified marks"
         }
+      },
+      {
+        "label": "Canadian airport movements checked",
+        "url": "https://coolcode.ca/planehere/airport-traffic/data/status.json",
+        "path": [
+          "checked_at"
+        ],
+        "count_at": {
+          "path": [
+            "airports"
+          ],
+          "unit": "airports in the series"
+        }
       }
     ],
-    "cadence": "Nearby observations on demand; civil register checked weekly"
+    "cadence": "Nearby observations on demand. Civil register and monthly airport figures checked weekly."
   },
   "result_directory": {
     "path": "aircraft-types/",

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare Monthly Canadian Airport Traffic · Plane Here · CoolCode</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../landing.css"><link rel="stylesheet" href="./traffic.css">
+{{VISIT_COUNTER}}
+<script type="module" src="./traffic.mjs"></script>
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+<a class="skip" href="#choices">Skip to airport comparison</a>
+<header class="masthead"><a href="https://coolcode.ca/" class="brand">CoolCode <span>/ field kit</span></a><span class="source-label">Public aircraft observations</span></header>
+<main>
+<nav class="plane-tabs" aria-label="Plane Here views"><a href="../">Nearby aircraft</a><a href="./" aria-current="page">Airport traffic</a></nav>
+<section class="intro">
+  <div><h1>{{TITLE}}</h1><p class="lead">Which airport was busier?</p></div>
+  <p class="intro-note">A training circuit can add to the count even when no passengers go anywhere.</p>
+</section>
+<p class="privacy-short" data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
+<p id="loading" role="status">Opening the Statistics Canada monthly airport table…</p>
+<div id="activity" hidden>
+  <div class="traffic-layout">
+    <section class="panel comparison" aria-labelledby="choices">
+      <div class="toolbar"><h2 id="choices">Compare two airports</h2><a href="#quiz">Play a round</a></div>
+      <div id="examples" class="examples"></div>
+      <select id="examples-small" aria-label="Try another pair"><option value="">Try a comparison…</option></select>
+      <div class="pair">
+        <label class="tag-a">Airport A<select id="a"></select></label>
+        <label class="tag-b">Airport B<select id="b"></select></label>
+      </div>
+      <div class="pair">
+        <label>Measure<select id="metric"></select></label>
+        <label>Month<select id="month"></select></label>
+      </div>
+      <p id="definition"></p>
+      <div class="numbers pair" aria-live="polite">
+        <div class="side-a" id="summary-a"></div><div class="side-b" id="summary-b"></div>
+      </div>
+      <p id="difference"></p>
+      <div class="plot">
+        <svg id="chart" role="img" aria-label="Monthly comparison"></svg>
+        <input id="cursor" type="range" min="0" step="1" aria-label="Select month on the chart">
+      </div>
+      <div class="toolbar times">
+        <button type="button" id="older" aria-label="Previous month">←</button>
+        <strong id="current"></strong>
+        <button type="button" id="newer" aria-label="Next month">→</button>
+        <button type="button" id="play">Play history</button>
+      </div>
+      <p class="fine">Drag across the chart or use the left and right keys to change month. Gaps mean no figure was available.</p>
+      <div class="links"><a id="share">Link to this comparison</a><button id="download" class="text-button">Download pair as CSV</button><a href="#evidence">Check the figures</a></div>
+    </section>
+    <section class="panel board" aria-labelledby="rank-title">
+      <h2 id="rank-title">Airport rankings</h2>
+      <p id="rank-caption"></p>
+      <label for="filter">Find an airport or province</label>
+      <input type="search" id="filter" placeholder="e.g. Edmonton or Québec">
+      <div class="toolbar destination"><span>Select a row for</span><div><button id="into-a" aria-pressed="true">A</button><button id="into-b" aria-pressed="false">B</button></div></div>
+      <p id="result" role="status"></p>
+      <div id="ranking"></div>
+      <p class="fine">Ranks cover the reporting airports in this table. Filtering preserves their overall rank.</p>
+    </section>
+  </div>
+  <section id="quiz" class="panel quiz">
+    <div class="toolbar"><h2>Guess the busier airport</h2><span id="score"></span></div>
+    <p id="question"></p>
+    <div class="pair" id="answers"></div>
+    <p id="outcome" role="status"></p>
+    <div class="links"><button class="primary" id="another">Another round</button><a id="inspect" hidden>Compare these airports</a></div>
+  </section>
+  <section class="panel evidence" id="evidence">
+    <div class="toolbar"><h2>Check the figures</h2><a href="#choices">Back to comparison</a></div>
+    <p id="coverage"></p>
+    <div class="table-wrap">
+      <table><caption id="edition"></caption>
+        <thead><tr><th scope="col">Airport</th><th scope="col">All movements</th><th scope="col">Itinerant</th><th scope="col">Local</th><th scope="col">Local share</th></tr></thead>
+        <tbody id="evidence-rows"></tbody>
+      </table>
+    </div>
+    <p id="references"></p>
+    <p>An <strong>itinerant</strong> movement is an initial takeoff or a final landing. <strong>Local</strong> movements include touch-and-go training, low approaches and missed approaches. Local share divides local movements by all reported movements at that airport in the month. A dash means the value was unavailable or the denominator was zero.</p>
+    <p>The airport list can change. Use the same calendar month to check seasonal differences. These figures count activity at the airport. They cannot identify an aircraft, tell you why it flew or measure the <a href="https://coolcode.ca/terminalpulse/">number of passengers</a>.</p>
+    <p>Adapted from Statistics Canada, <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310029601">Table 23-10-0296-01</a>. This does not constitute an endorsement by Statistics Canada of this product.</p>
+    <div class="links"><a href="https://www150.statcan.gc.ca/n1/tbl/csv/23100296-eng.zip">Source CSV in ZIP</a><a href="https://www.statcan.gc.ca/en/statistical-programs/document/2715_D1_T9_V3">Movement definitions</a><a href="https://www.statcan.gc.ca/en/terms-conditions/open-licence">Open licence</a><a href="./data/traffic.json">All series (JSON)</a></div>
+  </section>
+</div>
+</main>
+<footer><p>Airport searches and quiz answers stay in this tab. Share links include the two airport codes, measure and month.</p><nav><a href="https://github.com/jsdyer/planehere">Source &amp; setup</a>{{ISSUE_LINK}}<a href="https://coolcode.ca/">All CoolCode tools</a></nav></footer>
+</body>
+</html>

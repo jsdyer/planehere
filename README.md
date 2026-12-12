@@ -5,6 +5,7 @@ Identify nearby aircraft from community ADS-B observations. Choose a Canadian ci
 The public interface is a static GitHub Pages app at **https://coolcode.ca/planehere/**. Its read-only Cloudflare gateway is in `services/gateway.js`. Aircraft data is from [adsb.lol](https://www.adsb.lol/) under the [Open Database Licence 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The map uses OpenStreetMap and vendored Leaflet (licence in `web/vendor/LEAFLET-LICENSE`).
 
 <!-- coolcode:guide -->
+Open Airport traffic and compare Langley with Vancouver International. Switch from all movements to local share to see why training and low approaches can change the comparison. Pick any month in the chart or play the airport guessing game.
 Compare the reported types in your filtered list with two saved December 2026 examples. A type can suggest a common use, but the observations cannot establish the purpose of a trip.
 Toronto opens with nearby aircraft already requested. To change areas or use a saved viewpoint, choose Find aircraft. The list shows aircraft nearest first; bearing points from you toward the reported position, while track describes the aircraft's movement. Area observations may be cached for five minutes, and positions older than 15 minutes are hidden. Barometric altitude is not height above your building. Coverage is incomplete; this is a discovery tool, not aviation navigation.
 
@@ -79,7 +80,25 @@ The browser does not send exact visitor coordinates to the lookup service: it ro
 
 No account, cookie or saved aircraft history is required. CSV export is local. Public data responses contain aircraft coordinates, never visitor identifiers or API keys. The shared CoolCode aggregate-open counter excludes tool inputs and query parameters.
 
+## Airport traffic
+
+[Compare two Canadian airports](https://coolcode.ca/planehere/airport-traffic/?a=5100&b=169&metric=share&month=2026-09). September 2026 shows 2,140 local movements out of 4,934 for Langley (43.4%) and 46 out of 26,335 for Vancouver International (0.2%). Initial takeoffs and final landings are itinerant movements. Local activity includes circuits and missed approaches. An airport can have a higher local share while handling fewer movements. A movement count cannot tell you how many passengers or different aircraft used the airport.
+
+Adapted from Statistics Canada, [Table 23-10-0296-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310029601) under the [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/terms-conditions/open-licence). This does not constitute an endorsement by Statistics Canada of this product. See the [movement definitions](https://www.statcan.gc.ca/en/statistical-programs/document/2715_D1_T9_V3) and [monthly source CSV archive](https://www150.statcan.gc.ca/n1/tbl/csv/23100296-eng.zip).
+
+The weekly check imports every individual airport and every published month, excluding summary geographies. It retains the three original source vectors for each airport. Missing counts remain unavailable, including when itinerant and total happen to match. Airports without a reported value are excluded from that month's selected ranking. Equal values share a rank. Year-over-year differences compare the selected calendar month to the same month a year earlier. Source revisions arrive with the next complete release. Earlier editions remain in repository history.
+
+Opening Airport traffic requests only the public comparison files and shared site assets. The ranking search, quiz and CSV generation run locally. The comparison URL stores the two official airport IDs, month and measure. Quiz pairings use reported totals with no ties. The nearby ADS-B view is separate. No aircraft identifiers are saved by the monthly collector.
+
+OpenSky usage is subject to a [prior written licence for operational access](https://opensky-network.org/about/terms-of-use). No credential, authentication call or OpenSky data is part of this collector. Publication of airport statistics uses the public monthly source independently.
+
 ## Expand or customize
+
+Change the starter pairs in `web/airport-traffic/config.json`. Use the airport ID from `web/airport-traffic/data/traffic.json`, the second part of the source COORDINATE. Set a label, two different IDs in `a` and `b`, and a metric of `total`, `itinerant`, `local` or `share`. The first entry is the default. Every airport in the source is selectable independently of this list.
+
+`refresh-traffic.yml` checks for new monthly figures each Thursday at 16:38 UTC and also supports **Actions → Refresh airport traffic → Run workflow** on main. It validates the source, commits only the two public JSON files, then requests the normal tested Pages publication. For a local refresh run `python3 scripts/airport_traffic.py`, `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v`, `python3 scripts/build.py` and `python3 tests/browser_smoke.py`. Review the data and push to main. A malformed or truncated source fails before replacing the previous edition. A missing or old report may reflect the publisher's release schedule. The check timestamp in `airport-traffic/data/status.json` is separate from the latest month.
+
+
 
 The type breakdown counts each identifier in the current filtered list once. Unknowns stay in the denominator. See `web/type-mix.mjs` for the category rules. Review FAA Order JO 7360.1K and the local airliner guide before adding a civil designator. The guide match takes precedence. Other reported codes remain visible.
 

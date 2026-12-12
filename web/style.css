@@ -11,3 +11,9 @@ input,select,.coordinate-row>div,.aircraft-card>div{min-width:0}.aircraft-card .
 #receipt:not(:empty){padding:.9rem;background:var(--light);font-weight:650}
 #matches{padding:0;list-style:none}
 #matches a{display:block;padding:.6rem 0;border-bottom:1px solid var(--line)}
+
+.plane-tabs{display:flex;gap:.25rem;border-bottom:1px solid var(--line);margin:0 0 1rem}
+.plane-tabs a{padding:.65rem clamp(.5rem,2vw,1.1rem);font-weight:650;text-align:center;text-decoration:none;border-bottom:3px solid transparent}
+.plane-tabs a[aria-current]{border-color:var(--blue);color:var(--navy)}
+.plane-tabs a:hover{background:white}
+@media(max-width:26rem){.plane-tabs a{flex:1;font-size:.9rem;padding:.6rem .15rem}}
