@@ -88,7 +88,7 @@ Adapted from Statistics Canada, [Table 23-10-0296-01](https://www150.statcan.gc.
 
 The weekly check imports every individual airport and every published month, excluding summary geographies. It retains the three original source vectors for each airport. Missing counts remain unavailable, including when itinerant and total happen to match. Airports without a reported value are excluded from that month's selected ranking. Equal values share a rank. Year-over-year differences compare the selected calendar month to the same month a year earlier. Source revisions arrive with the next complete release. Earlier editions remain in repository history.
 
-Opening Airport traffic requests only the public comparison files and shared site assets. The ranking search, quiz and CSV generation run locally. The comparison URL stores the two official airport IDs, month and measure. Quiz pairings use reported totals with no ties. The nearby ADS-B view is separate. No aircraft identifiers are saved by the monthly collector.
+Opening Airport traffic requests only the public comparison files and shared site assets. The ranking search, quiz and CSV generation run locally. The comparison URL stores the two official airport IDs, month and measure. Quiz pairings use reported totals with no ties. The nearby ADS-B view is separate. The weekly check for monthly airport traffic figures saves no aircraft identifiers.
 
 OpenSky usage is subject to a [prior written licence for operational access](https://opensky-network.org/about/terms-of-use). No credential, authentication call or OpenSky data is part of this collector. Publication of airport statistics uses the public monthly source independently.
 
@@ -125,7 +125,9 @@ Edit `web/config.json` to add a new preset without changing application code:
 
 Append it to `presets`; optionally change `defaultPlace` to `victoria`. Any valid global coordinates are accepted independently of the starter list. `defaultRadiusNm` is 10, 25 or 50. `positionMaxAgeSeconds` defaults to 900 and must be 30–3600; the documentation/UI should be updated if this changes. The gateway currently rejects source snapshots older than 900 seconds regardless of the browser's setting. No source refresh is needed for preset changes: run checks and push to `main` to publish.
 
-There is **no scheduled collector**: requests happen only on visitor action. If another visitor is already refreshing the same area, a lookup retries once after the indicated short wait (up to 10 seconds). Provider pauses and other errors require a manual retry. The page has a local timer to update displayed ages; it does not poll the provider. GitHub Actions only tests/builds/publishes. No schedule guard is needed. Operational monitoring should probe the page and the gateway configuration/availability without spending the aircraft allowance on frequent unnecessary live requests.
+Live ADS-B lookups run only on visitor action. If another visitor is already refreshing the same area, a lookup retries once after the indicated short wait (up to 10 seconds). Provider pauses and other errors require a manual retry. A local timer updates the displayed ages without polling the provider.
+
+GitHub Actions checks the [Canadian aircraft register](.github/workflows/refresh-register.yml) and [airport traffic](.github/workflows/refresh-traffic.yml) each Thursday. The weekly [schedule guard](.github/workflows/schedule-guard.yml) covers both workflows and itself. Operational monitoring should probe the page and the gateway configuration/availability without spending the aircraft allowance on frequent unnecessary live requests.
 
 ## Check and publish
 
