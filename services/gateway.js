@@ -102,7 +102,7 @@ async function phFetch(query,env,db,now,fetcher) {
   let key = mode === 'anonymous' || keyDisabled ? '' : configuredKey;
   const configuredLimit = Number(env.PLANEHERE_DAILY_LIMIT || 450);
   if (!Number.isInteger(configuredLimit) || configuredLimit < 1 || configuredLimit > 7000) phThrow(503,'configuration_error','The aircraft service request limit needs review.');
-  const target = `https://api.adsb.lol/v2/lat/${query.centre.lat.toFixed(1)}/lon/${query.centre.lon.toFixed(1)}/dist/60`;
+  const target = `https://api.adsb.lol/v2/point/${query.centre.lat.toFixed(1)}/${query.centre.lon.toFixed(1)}/60`;
   const signal = AbortSignal.timeout(12000);
   for (let attempt=0;attempt<2;attempt++) {
     await phBudget(db,'planehere:total',Date.now(),configuredLimit);

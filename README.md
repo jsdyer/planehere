@@ -70,9 +70,9 @@ It returns the existing gateway shape `{status?, body, headers?}`. The combined 
 
 The module's three exported functions can be imported for tests. For the dashboard-pasteable combined Worker, remove the `export` keywords during assembly; names are prefixed to avoid collisions. The frontend's service base is `web/config.json`. Do not paste a key into that file.
 
-Requests are rounded to 0.1° and use a common 60-nm source envelope, allowing nearby visitors and all three user radii to share the same result. Exact distance/radius filtering happens in the browser. Each miss has a 20-second D1 lease. Response size and aircraft counts are bounded. Cached rows are limited to 128 for Plane Here; SQL cleanup is scoped to its own prefixes and does not delete other tools' data. Source time older than 15 minutes is rejected rather than relabelled fresh.
+Plane Here rounds the centre to 0.1° and requests a common 60 nautical mile circle from [ADSB.lol’s current endpoint](https://api.adsb.lol/api/openapi.json) at `/v2/point/{lat}/{lon}/60`. The provider deprecated the older path recorded in the historical `docs/source-check.json` sample. Nearby visitors and all three user radii can share the same result. Exact distance/radius filtering happens in the browser. Each miss has a 20-second D1 lease. Response size and aircraft counts are bounded. Cached rows are limited to 128 for Plane Here; SQL cleanup is scoped to its own prefixes and does not delete other tools' data. Source time older than 15 minutes is rejected rather than relabelled fresh.
 
-Changes to `services/gateway.js` need a reviewed combined Worker deployment. GitHub Pages publication alone cannot update that API. The main CoolCode repository is intentionally unchanged in this round; root integration artifacts/deployment instructions are handled separately.
+Changes to `services/gateway.js` need a reviewed combined Worker deployment. GitHub Pages publication alone cannot update that API. Sync the adapter into `services/cloudflare-visitor/planehere-gateway.js` in the CoolCode hub, record the source digest in `app-owned-modules.json`, then regenerate and verify the combined Worker as documented in its README.
 
 ## Privacy
 
