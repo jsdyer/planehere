@@ -170,6 +170,29 @@ def main():
                     page.set_viewport_size({"width":width,"height":900})
                     page.goto(f"http://127.0.0.1:{server.server_port}/planehere/airport-traffic/?a=5100&b=169&month=2026-09")
                     page.wait_for_selector("#activity")
+                    page.click('a[href="#years"]')
+                    page.click('#year-example a')
+                    page.wait_for_selector('#year-rows tr.selected')
+                    assert 'month=2019-10#years' in page.url
+                    assert '69,565' in page.inner_text('#year-rows tr.selected')
+                    assert '69,573' in page.inner_text('#year-rows tr.selected')
+                    assert '8 more movements' in page.inner_text('#year-finding')
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    page.locator('#years').screenshot(path=str(screenshots / f"years-{width}.png"))
+                    page.select_option('#year-metric','share')
+                    assert page.input_value('#metric')=='share'
+                    assert '58.8%' in page.inner_text('#year-rows tr.selected')
+                    assert '7.3%' in page.inner_text('#year-rows tr.selected')
+                    with page.expect_download() as download:
+                        page.click('#year-download')
+                    assert '"2019-01","2019-10","69565","28665","40900","58.8"' in download.value.path().read_text()
+                    page.select_option('#cutoff','12')
+                    assert 'month=2019-12' in page.url
+                    page.click('#year-rows a:text("2020")')
+                    page.wait_for_selector('#activity')
+                    assert 'month=2020-12#choices' in page.url
+                    page.goto(f"http://127.0.0.1:{server.server_port}/planehere/airport-traffic/?a=5100&b=169&month=2026-09")
+                    page.wait_for_selector("#activity")
                     passenger=page.locator("#passenger-link a").get_attribute('href')
                     assert "airport=annual-Langley" in passenger and "against=annual-Vancouver" in passenger
                     assert "4,934" in page.inner_text("#summary-a")

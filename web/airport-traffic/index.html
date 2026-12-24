@@ -2,7 +2,7 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Compare Monthly Canadian Airport Traffic · Plane Here · CoolCode</title>
+<title>Compare Canadian Airport Traffic by Month and Year · Plane Here · CoolCode</title>
 <meta name="description" content="{{DESCRIPTION}}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../landing.css"><link rel="stylesheet" href="./traffic.css">
@@ -23,7 +23,7 @@
 <div id="activity" hidden>
   <div class="traffic-layout">
     <section class="panel comparison" aria-labelledby="choices">
-      <div class="toolbar"><h2 id="choices">Compare two airports</h2><a href="#quiz">Play a round</a></div>
+      <div class="toolbar"><h2 id="choices">Compare two airports</h2><div class="links"><a href="#years">Compare years</a><a href="#quiz">Play a round</a></div></div>
       <div id="examples" class="examples"></div>
       <select id="examples-small" aria-label="Try another pair"><option value="">Try a comparison…</option></select>
       <div class="pair">
@@ -64,6 +64,22 @@
       <p class="fine">Ranks cover the reporting airports in this table. Filtering preserves their overall rank.</p>
     </section>
   </div>
+  <section id="years" class="panel" aria-labelledby="year-title">
+    <div class="toolbar"><h2 id="year-title">Compare the same months each year</h2><a href="#choices">Change airports</a></div>
+    <p id="year-example" hidden></p>
+    <div class="pair">
+      <label>January through<select id="cutoff"></select></label>
+      <label>Measure<select id="year-metric"></select></label>
+    </div>
+    <p id="year-finding" role="status"></p>
+    <table class="year-chart">
+      <caption id="year-caption"></caption>
+      <thead><tr><th scope="col">Year</th><th scope="col" class="tag-a" id="name-a"></th><th scope="col" class="tag-b" id="name-b"></th></tr></thead>
+      <tbody id="year-rows"></tbody>
+    </table>
+    <p class="fine">Select a year to inspect its final month above. Both columns use the same scale, starting at zero. A dash means a required month is missing or the share has a zero denominator. Local share divides the period’s local movements by its total movements.</p>
+    <div class="links"><a id="year-link">Link to these years</a><button class="text-button" id="year-download">Download year comparisons (CSV)</button><a href="#evidence">Find source series IDs</a><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310029601">Statistics Canada 23-10-0296-01</a></div>
+  </section>
   <section id="quiz" class="panel quiz">
     <div class="toolbar"><h2>Guess the busier airport</h2><span id="score"></span></div>
     <p id="question"></p>

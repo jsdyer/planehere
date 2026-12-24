@@ -63,15 +63,47 @@ export function round(rows, random=Math.random) {
   const others = available.filter(row => row.n !== left.n);
   return others.length ? [left,others[Math.floor(random()*others.length)]] : [];
 }
-export function pairCsv(data,a,b) {
+export function pairCsv(data,a,b,cutoffIndex=null) {
   const quote = cell => '"' + String(cell??'').replaceAll('"','""') + '"';
-  const rows = [['Airport','Month','All movements','Itinerant','Local','Local share (%)',
+  const periods=cutoffIndex==null?null:yearWindows(data.months,[a,b],cutoffIndex);
+  const rows = [['Airport',...(periods?['First month','Through month']:['Month']),
+    'All movements','Itinerant','Local','Local share (%)',
     'Total vector','Itinerant vector','Local vector','Source','Table URL','Checked UTC']];
-  for (const airport of [a,b]) data.months.forEach((month,i)=>{
-    const share = value(airport,i,'share');
-    rows.push([airport.name,month,...airport.values[i],share == null ? null : share.toFixed(1),...airport.vectors,
-      'Adapted from Statistics Canada, Table 23-10-0296-01. This does not constitute an endorsement by Statistics Canada of this product.',
-      data.source,data.checked_at]);
+  [a,b].forEach((airport,k)=>{
+    function add(months,counts,share){
+      rows.push([airport.name,...months,...counts,share == null ? null : share.toFixed(1),...airport.vectors,
+        'Adapted from Statistics Canada, Table 23-10-0296-01. This does not constitute an endorsement by Statistics Canada of this product.',
+        data.source,data.checked_at]);
+    }
+    if(periods){
+      for(const {year,values,end} of periods){
+        if(end==null)continue;
+        const {total,itinerant,local,share}=values[k];
+        add([year+'-01',data.months[end]],[total,itinerant,local],share);
+      }
+    } else {
+      data.months.forEach((month,i)=>add([month],airport.values[i],value(airport,i,'share')));
+    }
   });
   return rows.map(row=> row.map(quote).join(',')).join('\r\n')+'\r\n';
+}
+
+// Hold the end month fixed. A missing or unreported observation invalidates
+// that measure for the airport, never the other airport or an unrelated series.
+export function yearWindows(months, pair, i) {
+  const count = Number(months[i].slice(-2));
+  const byMonth = new Map(months.map((month,j)=>[month,j]));
+  const years = [...new Set(months.map(month=>month.slice(0,4)))].sort();
+  return years.map(year=>{
+    const ids = Array.from({length:count},(_,j)=>byMonth.get(year+'-'+String(j+1).padStart(2,'0')));
+    const values = pair.map(airport=>{
+      const sums = columns.map(metric=>{
+        const ns = ids.map(index=>value(airport,index,metric));
+        return ns.includes(null) ? null : ns.reduce((sum,n)=>sum+n,0);
+      });
+      const [total,itinerant,local] = sums;
+      return {total,itinerant,local,share:total>0 && local!=null ? 100*local/total : null};
+    });
+    return {year, end:ids.at(-1), values};
+  });
 }

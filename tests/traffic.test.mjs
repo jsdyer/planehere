@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {value,format,rank,filterRows,move,state,round,pairCsv,change} from '../web/airport-traffic/model.mjs';
+import {value,format,rank,filterRows,move,state,round,pairCsv,change,yearWindows} from '../web/airport-traffic/model.mjs';
 
 const rows=[
   {id:'1',name:'Québec, East',values:[[100,95,5],[0,0,0]],vectors:['v1','v2','v3']},
@@ -56,4 +56,30 @@ test('published series, source month and linked examples agree',()=>{
   }
   const month=out.months.indexOf('2026-09'), airport=out.airports.find(x=>x.id==='5100');
   assert.equal(format(value(airport,month,'share'),'share'),'43.4%');
+});
+
+test('aligned years use the same cutoff, weighted shares, and never fill gaps with zeros',()=>{
+  const months=['2024-01','2024-02','2025-01','2025-02','2026-01'];
+  const airport={values:[[100,75,25],[300,285,15],[0,0,0],[0,0,0],[90,75,15]]};
+  const other={values:[[5,5,null],[9,5,4],[3,3,0],[7,7,0],[1,1,0]]};
+  const windows=yearWindows(months,[airport,other],1);
+  assert.deepEqual(windows[0].values[0],{total:400,itinerant:360,local:40,share:10});
+  assert.deepEqual(windows[0].values[1],{total:14,itinerant:10,local:null,share:null});
+  assert.equal(windows[1].values[0].share,null);
+  assert.equal(windows[1].values[1].share,0);
+  assert.equal(windows[2].values[0].total,null);
+  assert.equal(windows[2].end,undefined);
+  assert.equal(yearWindows(months,[airport,other],0)[2].values[0].total,90);
+});
+test('the linked Langley and Halifax comparison reconciles to the source months',()=>{
+  const out=JSON.parse(readFileSync(new URL('../web/airport-traffic/data/traffic.json',import.meta.url)));
+  const pair=['5100','21'].map(id=>out.airports.find(x=>x.id===id));
+  const [first]=yearWindows(out.months,pair,out.months.indexOf('2019-10'));
+  assert.deepEqual(first.values.map(x=>[x.total,x.local]),[[69565,40900],[69573,5106]]);
+});
+test('period CSV preserves source identifiers, missing measures, and cutoff labels',()=>{
+  const out=pairCsv(data,rows[0],rows[1],1);
+  assert.match(out,/"2023-01","2023-02","100","95","5","5.0","v1","v2","v3"/);
+  assert.match(out,/"2023-01","2023-02","110","15","","","v4","v5","v6"/);
+  assert.equal(out.trim().split('\r\n').length,3);
 });

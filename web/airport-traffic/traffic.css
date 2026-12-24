@@ -89,3 +89,25 @@
   .comparison .pair{margin-top:.65rem}
   .numbers>div{padding:.52rem .75rem}
 }
+
+#years{margin-top:1.1rem;scroll-margin-top:1rem}
+#years .pair{max-width:34rem}
+#year-example{background:#fff4db;padding:.65rem .9rem;border-left:4px solid #d5941b}
+#year-finding{font-weight:620}
+.year-chart{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.year-chart caption{text-align:left;color:var(--muted);font-size:.9rem;margin-bottom:.5rem}
+.year-chart th,.year-chart td{text-align:left;padding:.5rem .65rem;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+.year-chart th:first-child{width:4.8rem}
+.year-chart tr.selected{background:#edf4f9}
+.year-chart td span{display:flex;align-items:center;gap:.6rem}
+.year-chart td b{min-width:10ch;text-align:right}
+.year-chart i{display:block;flex:1;background:#e2ebf1;border-radius:2px}
+.year-chart i::before{content:"";display:block;height:.75rem;width:var(--length);background:currentColor;border-radius:2px}
+@media(max-width:44rem){
+ .year-chart th,.year-chart td{padding:.5rem .28rem;font-size:.87rem}
+ .year-chart th:first-child{width:3.3rem}
+ .year-chart td span{display:block}
+ .year-chart i{margin-top:.25rem}
+ .year-chart i::before{height:.45rem}
+}
+@media(max-width:26rem){#years .pair{grid-template-columns:1fr}}

@@ -1,4 +1,5 @@
 {
+  "historyExample": {"a":"5100", "b":"21", "month":"2019-10", "label":"Langley and Halifax"},
   "examples": [
     {
       "label": "Langley and Vancouver",
