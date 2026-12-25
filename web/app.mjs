@@ -13,19 +13,30 @@ function updateMap(){
   originMarker.setLatLng([point.lat,point.lon]);rangeCircle.setLatLng([point.lat,point.lon]).setRadius(Number($('radius').value)*1852);
   map.fitBounds(rangeCircle.getBounds(),{padding:[18,18],maxZoom:12});
 }
-function resetResults(){$('mix-live').replaceChildren();$('mix-caption').textContent='Choose Find aircraft to count the types in your list.';if(controller){controller.abort();controller=null;$('refresh').disabled=false;$('refresh').textContent='Find aircraft';}snapshot=null;selectedHex=null;visible=[];markers?.clearLayers();$('count').textContent='— aircraft';$('observed').textContent='No observations loaded for this viewpoint';$('export').disabled=true;empty('Ready for a new view','Choose Find aircraft to load observations for this area.');status('Viewpoint changed. Choose Find aircraft to look here.');}
+function resetResults(){$('ground-option').hidden=true;$('mix-live').replaceChildren();$('mix-caption').textContent='Choose Find aircraft to count the types in your list.';if(controller){controller.abort();controller=null;$('refresh').disabled=false;$('refresh').textContent='Find aircraft';}snapshot=null;selectedHex=null;visible=[];markers?.clearLayers();$('count').textContent='— aircraft';$('observed').textContent='No observations loaded for this viewpoint';$('export').disabled=true;empty('Ready for a new view','Choose Find aircraft to load observations for this area.');status('Viewpoint changed. Choose Find aircraft to look here.');}
 function empty(title,body){const e=text('div','','empty');e.append(text('h3',title),text('p',body));$('aircraft-list').replaceChildren(e);}
 function selectAircraft(hex){selectedHex=hex;for(const card of document.querySelectorAll('.aircraft-card'))card.classList.toggle('selected',card.dataset.hex===hex);const a=visible.find(v=>v.hex===hex);if(a&&map)map.panTo([a.lat,a.lon]);}
 function measurement(value,kind){if(value===null||value===undefined)return 'Not reported';const metric=$('units').value==='metric';return kind==='altitude'?`${number(metric?value*.3048:value)} ${metric?'m':'ft'}`:`${number(metric?value*1.852:value)} ${metric?'km/h':'kt'}`;}
 function render(){
   if(!snapshot||!point)return;
-  try{visible=visibleAircraft(snapshot,point,{radiusNm:Number($('radius').value),ground:$('ground').checked,query:$('filter').value,types:typeDirectory,maxAge:config.positionMaxAgeSeconds});}
+  const options={radiusNm:Number($('radius').value),ground:true,query:$('filter').value,types:typeDirectory,maxAge:config.positionMaxAgeSeconds};
+  const groundOption=$('ground-option');
+  groundOption.hidden=true;
+  try{
+    const matches=visibleAircraft(snapshot,point,options);
+    visible=$('ground').checked?matches:matches.filter(a=>!a.on_ground);
+    if(!visible.length && matches.length){
+      groundOption.textContent='Show '+number(matches.length)+' aircraft on the ground';
+      groundOption.hidden=false;
+    }
+  }
   catch(error){status(error.message,true);return;}
   markers?.clearLayers();$('aircraft-list').replaceChildren();$('count').textContent=`${visible.length} aircraft`;$('export').disabled=!visible.length;
   const capture=Date.parse(snapshot.fetched_at),source=Date.parse(snapshot.data.source_at);
   $('observed').textContent=`Source observation ${new Date(source).toLocaleString()} · retrieved ${ageText((Date.now()-capture)/1000)}. Positions below have their own times.`;
   showMix(visible.map(a=>a.aircraft_type),typeDirectory,'One count per aircraft identifier in the filtered list, including unknown types. The bars show each share of that list.');
-  if(!visible.length)empty('No matching aircraft reported','Try a larger radius or include aircraft on the ground. A clear list can also mean limited receiver coverage or observations older than 15 minutes.');
+  if(!groundOption.hidden)empty('Only ground positions match','Choose “Include aircraft on the ground” to see them on this map. This uses the observations already loaded.');
+  else if(!visible.length)empty('No matching aircraft reported','Try a larger radius or include aircraft on the ground. A clear list can also mean limited receiver coverage or observations older than 15 minutes.');
   for(const a of visible){
     const card=text('article','','aircraft-card');card.dataset.hex=a.hex;if(a.hex===selectedHex)card.classList.add('selected');
     const primary=document.createElement('div'),h=document.createElement('h3'),button=text('button',a.callsign||a.registration||a.hex.toUpperCase());button.type='button';button.addEventListener('click',()=>selectAircraft(a.hex));h.append(button);
@@ -118,6 +129,11 @@ async function boot(){
       });
     }
     $('radius').addEventListener('change',()=>{updateMap();render();});
+    $('ground-option').addEventListener('click',()=>{
+      $('ground').checked=true;
+      render();
+      $('aircraft-list').querySelector('.aircraft-card button')?.focus();
+    });
     for(const id of ['filter','ground','units'])$(id).addEventListener(id==='filter'?'input':'change',render);
     $('locate').addEventListener('click',()=>{if(!navigator.geolocation){status('Location access is unavailable. Enter coordinates instead.',true);return;}$('locate').disabled=true;status('Waiting for location permission…');navigator.geolocation.getCurrentPosition(p=>{applyPoint({lat:p.coords.latitude,lon:p.coords.longitude},'Your location');$('place').value='custom';resetResults();$('locate').disabled=false;status('Location selected. Choose Find aircraft to look nearby.');},()=>{$('locate').disabled=false;status('Location was unavailable or permission was declined. Choose a preset or enter coordinates.',true);},{enableHighAccuracy:false,timeout:10000,maximumAge:60000});});
     $('save-place').addEventListener('click',()=>{try{const p=validateLocation($('lat').value,$('lon').value);localStorage.setItem(storageKey,JSON.stringify(p));$('save-status').textContent='Viewpoint saved only in this browser.';$('forget-place').hidden=false;}catch(error){$('save-status').textContent=error.message||'Browser storage is unavailable.';}});

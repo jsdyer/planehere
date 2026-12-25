@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="./vendor/leaflet.css"><link rel="stylesheet" href="./style.css">
 {{VISIT_COUNTER}}
-<script defer src="./vendor/leaflet.js"></script><script type="module" src="./app.mjs?v=mix"></script>
+<script defer src="./vendor/leaflet.js"></script><link rel="modulepreload" href="./model.mjs"><link rel="modulepreload" href="./type-mix.mjs"><script type="module" src="./app.mjs?v=ground"></script>
 <link rel="stylesheet" href="./type-mix.css">
 </head>
 <body data-tool-id="{{TOOL_ID}}">
@@ -34,6 +34,7 @@
 </aside>
 <div class="observations">
 <div class="map-head"><div><span class="eyebrow">Around your viewpoint</span><h2 id="view-title">Choose a place to begin</h2></div><span class="count" id="count">— aircraft</span></div>
+<button type="button" id="ground-option" class="primary" hidden></button>
 <div id="map" role="region" aria-label="Aircraft position map"></div>
 <p class="map-help">Map markers show reported positions, not predicted positions. Select a marker or an aircraft below for details.</p>
 <div id="status" class="status" role="status" aria-live="polite">Opening the aircraft map…</div>

@@ -17,7 +17,7 @@ Compare NAV CANADA charges by route and jet weight. Reverse a cross-border fligh
 ## What is included
 
 - Optional device location or editable latitude/longitude, with 10/25/50 nautical-mile radii.
-- Aircraft map and accessible list, nearest first; callsign/registration/type filter and ground-aircraft toggle.
+- Aircraft map and accessible list, nearest first, with callsign, registration and type filters. If every matching position is on the ground, a button above the map shows how many are hidden and reveals them without another request.
 - Feet/knots or metres/km/h, bearing, track, individual position age and exact timestamp.
 - Explicitly saved viewpoint in local browser storage, with a forget control.
 - CSV export of the currently visible observation, including source and licence. Export is a derived data extract under ODbL; source attributes are preserved.

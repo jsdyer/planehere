@@ -9,7 +9,7 @@ import shutil
 import tempfile
 import threading
 from datetime import datetime, timezone, timedelta
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -62,7 +62,14 @@ def main():
                 page.wait_for_function("document.getElementById('count').textContent === '1 aircraft'")
                 assert 'lat=44.6' in calls[0] and 'lon=-63.6' in calls[0]
                 assert page.get_by_role("button", name="TEST123", exact=True).count() == 1
-                page.locator("#ground").check()
+                assert page.locator("#ground-option").is_hidden()
+                page.locator("#filter").fill("bbbbbb")
+                expect(page.locator("#ground-option")).to_have_text("Show 1 aircraft on the ground")
+                assert page.locator("#count").inner_text() == "0 aircraft"
+                page.locator("#ground-option").click()
+                assert page.locator("#ground").is_checked() and page.locator("#ground-option").is_hidden()
+                assert page.locator("#count").inner_text() == "1 aircraft" and len(calls)==1
+                page.locator("#filter").fill("")
                 assert page.locator("#count").inner_text() == "2 aircraft"
                 assert 'Unknown type' in page.inner_text('#mix-live')
                 assert '1 of 2' in page.inner_text('#mix-live')
