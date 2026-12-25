@@ -94,7 +94,9 @@ async function phRead(response) {
 }
 /** @param {PhQuery} query @param {PhEnv} env @param {PhDB} db @param {number} now @param {typeof fetch} fetcher */
 async function phFetch(query,env,db,now,fetcher) {
-  const mode = env.PLANEHERE_AUTH_MODE || 'auto';
+  // The public tier has the same daily allowance as a short-lived anonymous
+  // key. A leftover optional key must not break the default public lookup.
+  const mode = env.PLANEHERE_AUTH_MODE || 'anonymous';
   if (!['auto','key','anonymous'].includes(mode)) phThrow(503,'configuration_error','The aircraft service authentication mode needs review.');
   const configuredKey = typeof env.ADSBLOL_API_KEY === 'string' ? env.ADSBLOL_API_KEY.trim() : '';
   if (mode === 'key' && !configuredKey) phThrow(503,'not_configured','The aircraft service key has not been configured.');
@@ -126,7 +128,12 @@ async function phFetch(query,env,db,now,fetcher) {
       const retry=phRetry(response,Date.now());await response.body?.cancel();await phSetFlag(db,'planehere:provider-rest',Date.now()+retry*1000);
       phThrow(429,'source_wait','The aircraft provider has asked us to pause. Please retry after the indicated delay.',retry);
     }
-    if (!response.ok) {await response.body?.cancel().catch(()=>{});phThrow(502,'source_unavailable','The aircraft source could not complete this lookup.');}
+    if (!response.ok) {
+      await response.body?.cancel().catch(()=>{});
+      if (response.status===401) phThrow(502,'source_authentication','The aircraft source could not authenticate this lookup.');
+      if (response.status>=300 && response.status<400) phThrow(502,'source_redirect','The aircraft source unexpectedly redirected the lookup.');
+      phThrow(502,'source_unavailable','The aircraft source could not complete this lookup (HTTP '+response.status+').');
+    }
     const data=planehereNormalize(await phRead(response));
     return {fetched_at:new Date().toISOString(),data:{...data,query_centre:query.centre,query_radius_nm:60,access_mode:key?'key':'anonymous'}};
   }

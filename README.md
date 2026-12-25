@@ -36,27 +36,27 @@ The 13 added city reference points in `web/config.json` come from Natural Resour
 
 ## Key expiry and anonymous access
 
-An adsb.lol key is **optional**. Official [API documentation](https://www.adsb.lol/docs/open-data/api), checked 2026-11-25, lists:
+An adsb.lol key is **optional**. Official [API documentation](https://www.adsb.lol/docs/open-data/api), checked 2026-12-25, lists:
 
 | Access | Published allowance |
 | --- | --- |
 | No key | 500 requests per day per IP |
 | Anonymous key | 30-day key, 500 requests/day |
 | Adhoc key | 1,000 requests/day; requested through their form |
-| Feeder key | 7,200 requests/day and 20 GB/month |
+| Feeder key | 7,200 requests/day and 2 GB/day |
 
 A key showing one month's validity appears consistent with the anonymous-key tier; that is not proof of the account's actual tier. This app does not require monthly key replacement to use the documented no-key mode. Free access is best effort.
 
-Configure `ADSBLOL_API_KEY` as a **Secret** on the existing CoolCode Worker, never in GitHub or browser source. No new DB binding or manual database migration is required. The gateway reuses `gateway_cache` and `gateway_budget` and creates them if missing.
+Plane Here defaults to the public no-key tier. The daily local budget and shared five-minute cache still apply. If activating a longer-lived key, configure `ADSBLOL_API_KEY` as a **Secret** on the existing CoolCode Worker, never in GitHub or browser source. No new DB binding or manual database migration is required. The gateway reuses `gateway_cache` and `gateway_budget` and creates them if missing.
 
 Optional plain Worker variables:
 
 | Name | Default | Meaning |
 | --- | --- | --- |
-| `PLANEHERE_AUTH_MODE` | `auto` | `auto`, `key` or `anonymous`. Auto uses a configured key, retries a 401 or an explicit invalid/expired-key 403 anonymously once, then rests the key for one hour. |
+| `PLANEHERE_AUTH_MODE` | `anonymous` | Choose `anonymous` for the public tier, `key` for strict credentials, or `auto` for optional credentials. Auto uses a configured key, retries a 401 or an explicit invalid/expired-key 403 anonymously once, then rests the key for one hour. |
 | `PLANEHERE_DAILY_LIMIT` | `450` | Shared upstream attempts per UTC day, including failed/authentication-retry attempts. Keep 450 for anonymous/30-day access. Raise only when the actual account tier supports it. |
 
-In `anonymous` mode, an existing key is ignored. In strict `key` mode, failed authentication never falls back. **429 responses never cause a switch to anonymous access.** The provider's `Retry-After` establishes a shared pause for all areas. Anonymous attempts also have an independent 450/day cap even if a higher keyed allowance is configured. Quotas are D1-atomic, not per-isolate counters. Cloudflare may share egress IPs with unrelated callers, so provider limits can still be reached before the local cap.
+In `anonymous` mode, an existing key is ignored. Existing installations that depend on a keyed quota must explicitly select `key` or `auto` when upgrading. Verify an uncached response by checking `data.access_mode` and `data.source_at`. An empty aircraft list can be a valid current observation. In strict `key` mode, failed authentication never falls back. **429 responses never cause a switch to anonymous access.** The provider's `Retry-After` establishes a shared pause for all areas. Anonymous attempts also have an independent 450/day cap even if a higher keyed allowance is configured. Quotas are D1-atomic, not per-isolate counters. Cloudflare may share egress IPs with unrelated callers, so provider limits can still be reached before the local cap.
 
 ## Worker integration
 
